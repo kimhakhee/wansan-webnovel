@@ -163,7 +163,7 @@ async function refresh(){
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
  const hero=$('#hero');if(!hero)return
- if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><p>첫 회가 승인되면 이곳에서 만날 수 있어요.</p><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
+ if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
  heroIndex=(heroIndex+list.length)%list.length
  const b=list[heroIndex]
  hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div><img class="backdrop" src="${esc(b.cover)}" alt=""><img class="feature" src="${esc(b.cover)}" alt="">`
@@ -176,7 +176,7 @@ async function page(v){
  const notice=[data.notice].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
  if(v==='home'){
  root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${all[1]?.id}"><img src="${all[1]?.cover}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
- '<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+(best.length?grid(best.slice(0,6),true):'<section>일요일 오후 8시 평가 마감 후 선정작을 소개합니다.</section>')+
+ (best.length?'<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+grid(best.slice(0,6),true):'')+
  '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all)
  banner();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slide=setInterval(()=>{if($('#hero')&&!$('#hero').matches(':hover,:focus-within')){heroIndex++;banner()}},7500)
  }else if(v==='best')root.innerHTML=heading+`<p>${esc(data.week)}</p>`+grid(best,true)
