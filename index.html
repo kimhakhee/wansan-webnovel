@@ -66,18 +66,36 @@ nav{gap:20px}nav button{font-size:14px;padding:7px 0 9px}
 .proof:not([src]){display:none}.proof{max-width:100%;height:auto;width:170px}.side:disabled{display:none}
 .frame.single{grid-template-columns:1fr}
 @media(max-width:760px){.head{flex-wrap:wrap}.head input{order:3;width:100%;margin-top:8px;max-width:none}.head #auth{margin-left:auto}.hero.empty{min-height:154px}.hero.empty a{margin-top:8px}.hero.empty:after{font-size:150px}}
+.searchBox{position:relative;width:min(30vw,300px);margin-left:auto}
+.head .searchBox #search{width:100%;max-width:none;margin:0;padding-right:42px}
+#findBtn{position:absolute;right:0;top:0;height:100%;width:40px;display:grid;place-items:center;border:0;background:none;color:#465951;padding:0}
+@media(max-width:760px){.head .searchBox{order:3;width:100%;margin-top:8px}}
+#progress{display:none;position:fixed;inset:0 0 auto;height:3px;z-index:9999;background:#def6eb;overflow:hidden}
+body.busy #progress{display:block}
+#progress:before{content:"";display:block;background:#00b76b;width:48%;height:100%;animation:runningBar 1.2s ease-in-out infinite alternate}
+@keyframes runningBar{to{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){#progress:before{animation:none;width:100%}}
+#counter{display:block;text-align:right;color:#53675d;font-size:13px;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+#question{pointer-events:auto;border:0;border-radius:16px;width:min(400px,91vw);padding:22px;color:#172822;max-height:80dvh}
+#question::backdrop{background:#071b1680}
+#questionText{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px;line-height:1.6}
+#question .row{justify-content:flex-end;margin:16px 0 0}
+#answer[hidden]{display:none}
+#answer{width:100%;font-size:16px}
+body:has(#question[open]) #progress{display:none}
 </style></head><body>
 
-<header><div><div class="row between head"><button class="logo" data-a="home"><b>W</b>나도 완산중 웹소설 작가</button><input id="search" type="search" placeholder="작품명 또는 필명 검색" aria-label="작품명 또는 필명 검색"><div id="auth"></div></div><nav></nav></div></header>
-<main>작품을 불러오고 있어요…</main><footer>완산중학교 도서관 · 링크를 가진 외부인도 작품을 읽을 수 있습니다.</footer>
-<div id="toast" role="status"></div><script>window.WANSAN={"endpoint":"https://script.google.com/macros/s/AKfycbxfnpPIXKB14qrGP_SlrW-e30D_FfwCQkslbbxIh9PY0uExfKoghdBSQTxPJcCsgscYcw/exec","redirect":"https://kimhakhee.github.io/wansan-webnovel/","clientId":"946023903181-1ahsdp0hi3l8e2u2ddic8ov4khslpkg0.apps.googleusercontent.com","policy":"교직원 로그인 시험 중입니다. 학생은 운영 안내 전까지 로그인하지 마세요. 개인 Gmail 주소로 권한을 확인하며 로그인 세션은 최대 1시간 유지됩니다. 작가 등록 시 이메일과 필명을 저장합니다. 승인된 글과 필명은 인터넷에 공개됩니다. 문의 및 삭제 요청은 완산중학교 도서관으로 해 주세요."}</script><script>
+<header><div><div class="row between head"><button class="logo" data-a="home"><b>W</b>나도 완산중 웹소설 작가</button><div class="searchBox"><input id="search" type="search" placeholder="작품명 또는 필명 검색" aria-label="작품명 또는 필명 검색"><button type="button" id="findBtn" data-a="search" aria-label="검색"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></div><div id="auth"></div></div><nav></nav></div></header>
+<main>작품을 불러오고 있어요…</main><footer>완산중학교 도서관 · 작품은 인터넷에 공개됩니다.</footer>
+<div id="progress" role="progressbar" aria-label="불러오는 중"></div><dialog id="question" aria-labelledby="questionText"><form method="dialog"><p id="questionText"></p><textarea id="answer" aria-labelledby="questionText" rows="3"></textarea><div class="row"><button value="cancel" autofocus>취소</button><button value="ok" class="on">확인</button></div></form></dialog><div id="toast" role="status"></div><script>window.WANSAN={"endpoint":"https://script.google.com/macros/s/AKfycbxfnpPIXKB14qrGP_SlrW-e30D_FfwCQkslbbxIh9PY0uExfKoghdBSQTxPJcCsgscYcw/exec","redirect":"https://kimhakhee.github.io/wansan-webnovel/","clientId":"946023903181-1ahsdp0hi3l8e2u2ddic8ov4khslpkg0.apps.googleusercontent.com","policy":"교직원 로그인 시험 중입니다. 학생은 운영 안내 전까지 로그인하지 마세요. 개인 Gmail 주소로 권한을 확인하며 로그인 세션은 최대 1시간 유지됩니다. 작가 등록 시 이메일과 필명을 저장합니다. 승인된 글과 필명은 인터넷에 공개됩니다. 문의 및 삭제 요청은 완산중학교 도서관으로 해 주세요."}</script><script>
+
 const cfg=window.WANSAN
 let sid=sessionStorage.getItem('ws2sid')||''
 const enc=x=>btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 async function login(){
  if(!cfg.clientId||!cfg.redirect)throw Error('Google 로그인 설정이 필요합니다.')
  const state=crypto.randomUUID(),verifier=enc(crypto.getRandomValues(new Uint8Array(48)))
- sessionStorage.setItem('ws2auth',JSON.stringify({state,verifier}))
+ sessionStorage.setItem('ws2auth',JSON.stringify({state,verifier,route:location.hash}))
  const challenge=enc(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({
  client_id:cfg.clientId,redirect_uri:cfg.redirect,response_type:'code',scope:'openid email',prompt:'select_account',state,code_challenge:challenge,code_challenge_method:'S256'})
@@ -102,6 +120,7 @@ async function apiCall(a,p={}){
  return out.value
 }
 async function boot(){
+ let route=location.hash
  const q=new URLSearchParams(location.search)
  if(q.has('code')||q.has('error')){
   history.replaceState({},'',location.pathname)
@@ -109,8 +128,10 @@ async function boot(){
   if(!auth.state||q.get('state')!==auth.state||!q.has('code'))throw Error('로그인이 취소되었거나 만료됐습니다.')
   sid=await apiCall('login',{code:q.get('code'),verifier:auth.verifier})
   sessionStorage.setItem('ws2sid',sid)
+  route=auth.route||route
+  if(route.startsWith('#'))history.replaceState({},'',location.pathname+route)
  }
- await page('home')
+ await navigate(route)
 }
 let processing=false
 document.addEventListener("change",async e=>{
@@ -163,19 +184,20 @@ async function refresh(){
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
  const hero=$('#hero');if(!hero)return
- if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
+ if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>'+esc(data.name)+'학교 도서관</small><h1>첫 이야기를 기다려요.</h1><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
  heroIndex=(heroIndex+list.length)%list.length
  const b=list[heroIndex]
  hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div><img class="backdrop" src="${esc(b.cover)}" alt=""><img class="feature" src="${esc(b.cover)}" alt="">`
 }
 async function page(v){
  clearInterval(slide);view=v;await refresh()
- const all=data.cards,best=all.filter(b=>b.best),days=data.days.map(d=>names[d]).join('·')
+ if((v==='manage'&&data.role!=='admin')||(v==='desk'&&data.role!=='writer')||(v==='shelf'&&data.role==='guest'))view=v='home'
+ const all=data.cards,best=all.filter(b=>b.best)
  const heading='<h2>이주의 베스트리그 선정작</h2>'
  if(v!=='search')$('#search').value=''
  const notice=[data.notice].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
  if(v==='home'){
- root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${all[1]?.id}"><img src="${all[1]?.cover}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
+ root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${esc(all[1]?.id)}"><img src="${all[1]?.cover}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
  (best.length?'<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+grid(best.slice(0,6),true):'')+
  '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all)
  banner();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slide=setInterval(()=>{if($('#hero')&&!$('#hero').matches(':hover,:focus-within')){heroIndex++;banner()}},7500)
@@ -212,13 +234,14 @@ async function desk(i){
  <label>작품 제목이 들어간 표지 · 필수<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <small>JPG·PNG·WebP 1MB 이하 · 최소 300×400px · 600×800px 권장 · 가운데를 기준으로 잘라요.</small>
 <input type="hidden" name="cover" value="${esc(info.cover)}"><img class="proof" id="preview" ${info.cover?'src="'+esc(info.cover)+'"':''} alt="">
-${fieldUI('title','회차 제목',c.title,50)}${fieldUI('body','본문 (최대 '+data.length+'자)',c.body,data.length,13)}${fieldUI('note','작가의 말 (선택)',c.note,120)}
+${fieldUI('title','회차 제목',c.title,50)}${fieldUI('body','본문 (최대 '+data.length+'자)',c.body,data.length,13)}<output id="counter" aria-live="off"></output>${fieldUI('note','작가의 말 (선택)',c.note,120)}
  ${n===(b?.chapters.length||0)?'<label><input type="checkbox" name="finish" '+(w?.finish?'checked':'')+'> 이번 회차로 완결 신청</label>':''}
  <p class="muted">승인 후 외부인도 읽을 수 있어요. 실명과 연락처는 쓰지 마세요. 직접 쓴 글만 제출하세요.</p>
  <p id="saved" aria-live="polite">${w?'저장된 원고를 불러왔습니다.':''}</p>${btn('draft','임시저장')} ${r.canSend?btn('submit','승인 요청','','on'):'<small>'+(r.todayUsed?'오늘은 이미 제출했어요.':'지정된 연재일에 제출할 수 있어요.')+'</small>'}</form></section>`
+ countBody()
 }
 function changed(){
- dirty=true;edition++;clearTimeout(saveTimer)
+ countBody();dirty=true;edition++;clearTimeout(saveTimer)
  $('#saved').textContent='저장 대기 중'
  saveTimer=setTimeout(()=>persist(false).catch(e=>say(e.message)),4000)
 }
@@ -233,12 +256,12 @@ async function persist(submit){
  if(f.dataset.coverSaved==='yes')delete p.cover
  if(submit)f.inert=true
  $('#saved').textContent='저장 중…'
- saving=apiCall('save',{...p,id:f.dataset.id,rev:+f.dataset.rev,color:+p.color,i:+f.dataset.i,submit,finish:!!p.finish})
+ saving=apiCall('save',{...p,id:f.dataset.id,rev:+f.dataset.rev,i:+f.dataset.i,submit,finish:!!p.finish})
  try{
   const out=await saving;if(!f.isConnected)return;f.dataset.rev=out.rev;f.dataset.id=out.id;if(sent===f.elements.cover.value)f.dataset.coverSaved='yes'
   if(rev===edition){dirty=false;$('#saved').textContent='저장 완료 · '+new Date().toLocaleTimeString('ko-KR')}
  }catch(e){if(!f.isConnected)return;$('#saved').textContent='저장 실패 · '+e.message;throw e}
- finally{saving=null;f.inert=false}
+ finally{saving=null;if(!working)f.inert=false}
 }
 async function manage(){
  const m=management=await apiCall('manage'),c=m.settings
@@ -269,7 +292,7 @@ async function act(el){
  const a=el.dataset.a,v=el.dataset.v
  
  if(a==='logout'){
-  if((dirty||saving)&&!confirm('저장되지 않은 글이 있습니다. 취소하면 원고를 복사하거나 저장할 수 있습니다. 저장 완료를 기다리지 않고 로그아웃할까요?'))return
+  if((dirty||saving)&&!await ask('저장되지 않은 글이 있습니다. 취소하면 원고를 복사하거나 저장할 수 있습니다. 저장 완료를 기다리지 않고 로그아웃할까요?'))return
   clearTimeout(saveTimer);clearInterval(slide);dirty=false;edition++
   const revoke=apiCall('logout').then(()=>true,()=>false)
   sid='';sessionStorage.removeItem('ws2sid');sessionStorage.removeItem('ws2auth')
@@ -277,16 +300,18 @@ async function act(el){
   root.textContent='이 기기에서 로그아웃했습니다.';$('nav').innerHTML='';$('#auth').innerHTML=btn('login','Google 로그인');$('#search').value=''
   const revoked=await revoke
   if(!revoked)say('이 기기에서는 로그아웃했지만 서버 세션 종료는 확인하지 못했습니다.')
-  await page('home');return
+  history.replaceState({},'',location.pathname);await page('home');remember();return
  }
- if(!['draft','submit'].includes(a)&&(saving||dirty)){if(saving)await saving;if(dirty)await persist(false)}
- if(a==='login'){if(!cfg.policy)throw Error('학교 이용 안내 및 개인정보 처리방침을 먼저 설정하세요.');if(confirm(cfg.policy+'\n\n개인 Gmail로 로그인할까요?'))await login();return}
+ if(!['draft','submit'].includes(a))await flushDraft()
+ if(routes.includes(a)||['open','detail','ep'].includes(a)){
+  const dest=routes.includes(a)?'#'+a:'#book='+encodeURIComponent(a==='open'?v:id)+(a==='ep'?'&ep='+v:'')
+  if(el.closest?.('.reader')&&(history.state?.previous||'#home')===dest&&history.state?.previous!==undefined){history.back();return}
+  return navigate(dest,true)
+ }
+ if(a==='login'){if(!cfg.policy)throw Error('학교 이용 안내 및 개인정보 처리방침을 먼저 설정하세요.');if(await ask(cfg.policy+'\n\n개인 Gmail로 로그인할까요?'))await login();return}
  if(a==='slide'){heroIndex+=+v;banner();return}
- else if(a==='open'){id=v;chapters=await apiCall('read',{id});idx=0;await detail()}
- else if(a==='detail')await detail()
- else if(a==='ep'){idx=+v;await detail(true)}
  else if(a==='font'){size=Math.max(14,Math.min(26,size+(+v)));$('.prose').style.fontSize=size+'px';return}
- else if(a==='report'){const reason=prompt('신고 사유 (150자 이내)');if(reason){await apiCall(a,{id,i:idx,reason,ref:chapters[idx].ref});say('신고를 접수했습니다.')}return}
+ else if(a==='report'){const reason=await ask('신고 사유 (150자 이내)','');if(reason){await apiCall(a,{id,i:idx,reason,ref:chapters[idx].ref});say('신고를 접수했습니다.')}return}
  else if(['sub','like'].includes(a)){await apiCall('vote',{id,key:a,on:!data.cards.find(b=>b.id===id)[a]});await refresh();await detail();return}
  else if(a==='edit')await desk(+v)
  else if(['submit','draft'].includes(a)){
@@ -302,15 +327,15 @@ async function act(el){
  }else if(['register','rename','revoke'].includes(a)){
  command='member'
  const m=a==='register'?Object.fromEntries(new FormData($('#add'))):management.members.find(x=>x.id===v)
- if(a==='revoke'&&!confirm('작가 권한을 해제하고 미승인 원고를 보류할까요?'))return
- const pen=a==='rename'?prompt('새 필명 (다음 원고에 적용)',m.pen):m.pen
+ if(a==='revoke'&&!await ask('작가 권한을 해제하고 미승인 원고를 보류할까요?'))return
+ const pen=a==='rename'?await ask('새 필명 (다음 원고에 적용)',m.pen,16):m.pen
  if(a==='rename'&&!pen)return
  p={email:m.email,pen,rev:management.members.find(x=>x.email===m.email.toLowerCase().trim())?.rev||0,on:a!=='revoke'}
  }else if(a!=='resolve'&&a!=='retry'){
  const b=management.books.find(x=>x.id===v);p.rev=b.rev;p.on=!b[a]
  if(a==='approve')p.checked=el.closest('section').querySelector('input').checked
- if(a==='return'&&!(p.feedback=prompt('수정 요청 내용')))return
- if(a==='deleted'&&!confirm(p.on?'목록에서 삭제할까요?':'숨김 상태로 복원할까요?'))return
+ if(a==='return'&&!(p.feedback=await ask('수정 요청 내용','',200)))return
+ if(a==='deleted'&&!await ask(p.on?'목록에서 삭제할까요?':'숨김 상태로 복원할까요?'))return
  }
  const result=await apiCall(command,p);say(a==='retry'&&result.skip?'평가 대상 운영 기간이 아닙니다.':'처리했습니다.');await refresh();await manage()
  }else await page(a)
@@ -318,17 +343,84 @@ async function act(el){
 }
 async function busy(fn){
  if(working)return
- working=true;document.body.classList.add('busy')
+ working=true;document.body.classList.add('busy');const form=$('#work');if(form)form.inert=true
  try{await fn()}catch(e){
  if(!data)root.innerHTML='<section>불러오지 못했습니다. '+btn('home','다시 열기')+'</section>'
  say(e.message)
- }finally{working=false;document.body.classList.remove('busy')}
+ }finally{if(form)form.inert=false;working=false;document.body.classList.remove('busy');if(pendingRoute){pendingRoute=false;busy(restoreRoute)}}
 }
 document.onclick=e=>{const el=e.target.closest('[data-a]');if(el)busy(()=>act(el))}
 document.oninput=e=>{if(e.target.id!=='file'&&e.target.closest('#work'))changed()}
 document.onchange=e=>{if(e.target.id==='jump')busy(()=>act({dataset:{a:'ep',v:e.target.value}}))}
 $('#search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)busy(()=>act({dataset:{a:'search'}}))}
-document.onsubmit=e=>e.preventDefault()
+document.onsubmit=e=>{if(e.target.method!=='dialog')e.preventDefault()}
 window.onbeforeunload=e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}}
+function ask(message,initial=null,limit=150){
+ const box=$('#question'),input=$('#answer'),editing=initial!==null
+ $('#questionText').textContent=message
+ input.hidden=!editing;input.disabled=!editing;input.maxLength=limit;input.value=initial??''
+ box.returnValue=''
+ return new Promise(resolve=>{
+  box.onclose=()=>resolve(box.returnValue==='ok'?(editing?input.value.trim():true):null)
+  box.showModal()
+  if(editing)input.focus()
+ })
+}
+const routes=['home','all','best','search','privacy','desk','manage','shelf']
+let pendingRoute=false,lastURL='',lastState=null
+function remember(){
+ lastURL=location.href;lastState=history.state
+}
+async function flushDraft(){
+ if(processing)throw Error('표지 처리가 끝나면 다시 이동하세요.')
+ if(saving)await saving
+ if(dirty)await persist(false)
+ if(dirty)throw Error('새로 입력한 내용을 저장한 뒤 이동해 주세요.')
+}
+async function navigate(hash,push=false){
+ const q=new URLSearchParams(hash.slice(1)),book=q.get('book')
+ let target=routes.includes(hash.slice(1))?hash.slice(1):'home'
+ const snapshot=push?{}:history.state||{}
+ if(book){
+  if(!push||!data){
+   if(!push)view=['home','search','all','best','shelf'].includes(snapshot.from)?snapshot.from:'home'
+   await refresh()
+  }
+  const found=data.cards.some(b=>b.id===book)
+  const list=found?await apiCall('read',{id:book}):[]
+  const ep=q.get('ep'),read=ep!==null&&/^\d+$/.test(ep)&&Number(ep)<list.length
+  if(!push)$('#search').value=snapshot.query||''
+  id=book;chapters=list;idx=read?Number(ep):0
+  await detail(read)
+  if(found&&ep!==null&&!read)say('해당 회차를 찾을 수 없어 목록을 열었습니다.')
+ }else{
+  if(target==='search'&&!push)$('#search').value=snapshot.query||''
+  await page(target)
+  target=view
+ }
+ if(push&&!pendingRoute){
+  const dest=book?hash:'#'+target
+  const state={from:view,query:$('#search').value,previous:location.hash}
+  if(location.hash!==dest||(target==='search'&&state.query!==history.state?.query))history.pushState(state,'',dest)
+ }
+ remember();scrollTo(0,0)
+}
+async function restoreRoute(){
+ try{await flushDraft()}catch(e){
+  if(lastURL)history.replaceState(lastState,'',lastURL)
+  throw e
+ }
+ await navigate(location.hash)
+}
+window.onpopstate=()=>{
+ if(working){pendingRoute=true;return}
+ busy(restoreRoute)
+}
+function countBody(){
+ const f=$('#work')
+ if(!f)return
+ const t=f.elements.body
+ $('#counter').textContent=t.value.length.toLocaleString('ko-KR')+' / '+t.maxLength.toLocaleString('ko-KR')+'자'
+}
 busy(boot)
 </script></body></html>
