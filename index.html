@@ -13,6 +13,59 @@ body{background:#f5f7f6;color:#192727;font-size:15px}header>div,main,footer{widt
 .line+.grid:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(min-width:981px){.line+.grid:has(>.card:nth-child(4):last-child) .card{flex-direction:row;gap:12px;align-items:center}.line+.grid:has(>.card:nth-child(4):last-child) .txt{width:50%}.line+.grid:has(>.card:nth-child(4):last-child) .poster{width:48%}.line+.grid:has(>.card:nth-child(4):last-child) .poster b{font-size:15px}.line+.grid:has(>.card:nth-child(4):last-child) .txt .tag{display:block;width:fit-content;margin:6px 0}}
 @media(max-width:630px){.line+.grid:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+body{background:white;color:#17191b;font-family:Arial,"Malgun Gothic",sans-serif;letter-spacing:-.035em}
+header>div,main,footer{width:min(1100px,93%)}.head{padding:13px 0}.logo b{border-radius:4px;background:#00b866}.head input{border-radius:4px;background:white;border:1px solid #ccd2d0}
+nav{gap:32px}nav button{color:#191919;font-weight:700;font-size:16px;padding:12px 0}nav .here{color:#009c58;border-color:#00c875}
+main{padding-top:18px}.frame{display:grid;grid-template-columns:2.1fr 1fr;gap:5px}
+.hero,.side{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:32px 5%;color:white;background:#122533;border:0;border-radius:3px;min-height:262px;display:flex;align-items:center;text-align:left}
+.hero img,.side img{position:absolute;right:0;top:0;width:69%;height:100%;object-fit:cover;object-position:50% 33%;z-index:-2}
+.hero:before,.side:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#102433 31%,#102433bd 49%,transparent 87%);z-index:-1}
+.side img{width:100%}.side:before{background:linear-gradient(0deg,#101124eb,transparent 80%)}.side{align-items:end;padding:24px}.side strong{font-size:21px;display:block}
+.hero div{width:60%}.hero h1{font-family:Georgia,serif;font-size:31px;word-break:keep-all;line-height:1.35;margin:9px 0}.hero small,.side small{color:#ffe49b;letter-spacing:0;font-size:13px}.hero p{color:#fff;margin:8px 0 16px}.hero button{color:white;background:none;padding:3px 0}.hero .ar{padding:4px 9px}
+.line{margin:30px 0 14px}.line h2,h2{font-size:21px;font-weight:800}.line button{font-size:13px;color:#646769}
+.poster,.poster img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:none}.poster b{left:6%;right:6%;font-family:serif;text-align:center;word-break:keep-all;text-shadow:0 2px 4px #000}.poster i{display:none}.txt strong{font-size:15px}.txt small{color:#717577}.tag,.tag.pick{background:#e6fff1;color:#007746;border-radius:3px}
+.listing{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px;padding-bottom:26px;border-bottom:1px solid #eee}.listing .card{flex-direction:row;align-items:center;gap:14px}.listing .poster{width:72px;flex:none}.listing b{display:none}.listing .txt{padding:0;min-width:0}.listing strong{font-size:16px}
+#demo{background:#f6f8f7;color:#636c68;font-size:11px;padding:5px}#demo select{padding:2px}.proof{width:120px;display:block;margin:10px 0}
+@media(max-width:760px){.frame{display:block}.side{display:none}.head{flex-wrap:wrap;gap:5px}.head input{order:3;max-width:none;padding:6px 10px}.logo{font-size:16px}nav{gap:19px}nav button{font-size:14px;padding:9px 0}main{padding-top:0}.hero{margin:0 -3.76%;border-radius:0;min-height:181px;padding:16px 5%}.hero h1{font-size:21px}.hero p{display:none}.hero div{width:64%;font-size:12px}.hero button{margin-top:10px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 9px}.listing{grid-template-columns:1fr;gap:10px}.listing .poster{width:60px}.line{margin:21px 0 12px}.line h2{font-size:17px}.txt strong,.poster b{font-size:14px}.listing strong{font-size:15px}.txt small{font-size:12px}}
+.head{display:flex;align-items:center;padding:15px 0;gap:0}
+.head .logo{display:inline-flex;align-items:center;gap:4px;font-size:21px;letter-spacing:-1.2px;white-space:nowrap}
+.logo svg{margin-right:5px}.head input{margin:0 0 0 auto;background:#fafafa;border:1px solid #e3e5e7;border-radius:20px;padding:9px 16px}
+nav{gap:34px}nav button{padding:8px 0 12px}
+.frame{gap:6px}.hero,.side{min-height:250px;border-radius:2px}
+.hero img.backdrop{inset:0;width:100%;filter:blur(25px) brightness(.66);transform:scale(1.18);z-index:-4}
+.hero img.feature{width:63%;mask-image:linear-gradient(90deg,transparent,#000 51%);object-position:50% 30%}
+.hero:before{background:linear-gradient(90deg,#08172796,#0e14223b 54%,transparent 84%)}
+.hero div{width:54%;font-size:13px;color:#eaeef3}
+.hero h1{color:white;font:800 clamp(22px,2.3vw,32px)/1.28 Arial,sans-serif;letter-spacing:-1.3px;margin:10px 0;text-shadow:0 1px 6px #0004}
+.hero p{color:#eee;line-height:1.55;word-break:keep-all;margin:10px 0}.hero small,.side small{font-size:12px;color:#ffe598}
+.hero button{font-size:13px;margin:6px 10px 0 0}.hero .ar{margin:0 2px;font-size:16px;line-height:21px;padding:2px 9px}
+.side{font-weight:400;font-size:13px}.side strong{margin:5px 0;letter-spacing:-.8px}.side:before{background:linear-gradient(0deg,#0e0714fa,#20061775 35%,transparent 75%)}
+.line{margin:25px 0 12px}.listing{gap:10px 24px;padding-bottom:22px}.listing .poster{width:64px}.listing .card{gap:13px}
+.txt strong{letter-spacing:-.5px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 3px}
+.txt .tag,.txt .tag.pick{display:inline-block;font:700 10px/16px Arial,sans-serif;letter-spacing:0;padding:0 5px;border-radius:3px;vertical-align:middle;margin:0 0 0 6px;color:#007044;background:#e0f9ee}
+.txt .tag.pick{background:#007b50;color:white}
+.poster .spine{background:linear-gradient(transparent 40%,#060b17d9)}
+.listing .spine{display:none}.poster b{bottom:9%;font-size:clamp(14px,1.55vw,21px);letter-spacing:-.055em;line-height:1.22;text-wrap:balance;text-shadow:0 2px 5px #000a}
+@media(max-width:760px){
+.head{flex-wrap:nowrap;padding:10px 0}.head .logo{font-size:16px;gap:2px;letter-spacing:-1px}.logo svg{width:25px;height:25px;margin-right:3px}.head input{order:0;width:29%;min-width:0;padding:6px 9px;font-size:12px;text-overflow:ellipsis}
+nav{gap:20px}nav button{font-size:14px;padding:7px 0 9px}
+.hero{min-height:174px;padding:12px 5%}.hero div{width:56%;font-size:12px}.hero h1{font-size:21px;margin:7px 0}.hero button{font-size:12px;margin-right:6px}.hero .ar{padding:2px 8px}.hero img.feature{width:62%}
+.line{margin:18px 0 10px}.listing{gap:8px;padding-bottom:18px}.listing .poster{width:55px}.listing .card{gap:12px}.listing .txt strong{font-size:15px}.poster b{font-size:14px}.txt{padding:7px 0}.txt small{font-size:11px}.grid:not(.listing) .txt .tag{margin:4px 0 0;display:block;width:fit-content}
+}
+@media(max-width:760px){
+.hero div{width:60%}.hero h1{word-break:keep-all;text-wrap:balance;font-size:clamp(18px,5.3vw,23px)}
+.hero .ar{position:absolute;bottom:13px;right:12px;margin:0;background:#10141a8c}.hero .ar:nth-last-child(2){right:44px}
+.hero button[data-a=open]{display:block;margin-top:10px}
+.grid:not(.listing) .txt strong{word-break:normal;text-wrap:pretty;letter-spacing:-.65px;font-size:13px}
+}
+
+#auth{margin-left:10px;flex-shrink:0}#auth button{font-size:13px;padding:7px 11px}
+.hero.empty{background:linear-gradient(105deg,#102835 15%,#165a56);min-height:215px}.hero.empty div{width:90%}
+.hero.empty a{display:inline-block;padding:7px 14px;border-radius:4px;font-weight:bold}
+.hero.empty:after{content:"W";font:900 280px/1 Arial;color:#ffffff0b;position:absolute;right:5%;z-index:-1;transform:rotate(-12deg)}
+.proof:not([src]){display:none}.proof{max-width:100%;height:auto;width:170px}.side:disabled{display:none}
+.frame.single{grid-template-columns:1fr}
+@media(max-width:760px){.head{flex-wrap:wrap}.head input{order:3;width:100%;margin-top:8px;max-width:none}.head #auth{margin-left:auto}.hero.empty{min-height:154px}.hero.empty a{margin-top:8px}.hero.empty:after{font-size:150px}}
 </style></head><body>
 
 <header><div><div class="row between head"><button class="logo" data-a="home"><b>W</b>나도 완산중 웹소설 작가</button><input id="search" type="search" placeholder="작품명 또는 필명 검색" aria-label="작품명 또는 필명 검색"><div id="auth"></div></div><nav></nav></div></header>
@@ -59,62 +112,61 @@ async function boot(){
  }
  await page('home')
 }
-const palette=[
- ['141939','7866a9','ffbb72'],['310f29','ce5346','ffc17f'],['123c3b','2f9685','e8df95'],['140e41','6156bd','ff95aa'],['511f24','dd763d','ffe7a2'],['124276','4dadd4','ffe4bf'],
- ['102b51','386c9e','f0ce9a'],['2f1739','a33767','ffb977'],['162947','58847a','e4edb0'],['17162e','586379','f0bd63'],['322150','a55ba3','ffd5b0'],['273742','979974','ffedab']]
-let series=0
-function art(k,wide=false){
- const [ink,sky,light]=palette[k],n='ink'+(++series),times=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('')
- const star=times(68,i=>`<circle cx="${i*53%201}" cy="${i*i*43%186}" r="${i%4===0?.95:.42}" fill="white" opacity=".7"/>`)
- const towers=times(12,i=>`<g transform="translate(${i*18} ${139+i*29%49})"><rect width="19" height="155"/>${times(14,j=>j%5?`<rect x="${3+j%3*5}" y="${6+Math.floor(j/3)*7}" width="2" height="3" fill="#${light}" opacity=".${(j+i)%9}"/>`:'')}</g>`)
- const moon=`<circle cx="${k%2?86:128}" cy="${k%3?92:84}" r="${k%2?49:29}" fill="#${light}"/>`
- const tree=times(14,i=>`<path transform="translate(${16*i},${170-i*51%58}) scale(${.5+i%5*.13})" d="M0 0l-10 33h5l-12 26h9l-14 36H22L8 59h8L5 33h5Z"/>`)
- const person='<circle cx="98" cy="157" r="5"/><path d="M93 162l-6 26h7l-1 17h4l2-16 3 16h4l-2-17h7l-8-26Z"/>'
- const waves=times(14,i=>`<path d="M0 ${160+i*6}q32 -10 66 0t66 0t72 0" stroke="#${light}" opacity=".32" fill="none"/>`)
- const scenes=[
- `<path d="M0 0H200V290H0Z M40 210H160V106A60 60 0 0 0 40 106Z" fill-rule="evenodd"/><path d="M100 46V211M40 110H160" stroke="#${ink}" stroke-width="3"/>${times(2,j=>times(13,i=>`<rect x="${j?168:0}" y="${42+i*12}" width="32" height="10" fill="#${sky}" opacity=".3"/>`))}${person}`,
- `<path d="M0 143L63 92 138 160 201 120V290H0Z" opacity=".6"/><path d="M0 204L120 145 200 196V290H0Z"/><g transform="translate(13 -46)">${person}<path d="M100 172l40 -26 -34 29z"/></g>`,
- `<path d="M0 114H200V290H0Z"/><rect x="26" y="124" width="148" height="74" fill="#${light}"/><path d="M55 124V198M146 124V198M26 143H174" stroke="#${ink}" stroke-width="4"/><path d="M10 119l14-32h152l16 32z" fill="#${sky}"/><path d="M82 163h30q0 28-30 17Z"/><circle cx="112" cy="171" r="7" fill="none" stroke="#${ink}" stroke-width="4"/><path d="M95 160q-10-8 0-13t0-14" fill="none" stroke="white" stroke-width="2"/>`,
- `<ellipse cx="86" cy="92" rx="92" ry="13" fill="none" stroke="#${light}" stroke-width="4" transform="rotate(-25 86 92)"/>${towers}`,
- `<circle cx="100" cy="100" r="47"/><path d="M90 117H110L130 220H70Z"/><circle cx="100" cy="100" r="19" fill="#${light}"/><path d="M95 110H105L113 148H87Z" fill="#${light}"/>${tree}`,
- `<path d="M0 158H200V290H0Z"/>${waves}<path d="M42 160L60 80H78L88 160Z"/><path d="M67 83L183 42V112Z" fill="#${light}" opacity=".47"/><rect x="59" y="75" width="20" height="12" fill="#${light}"/><path d="M54 75L69 61 84 75Z"/>`,
- `<circle cx="54" cy="110" r="18" fill="#${light}"/>${towers}<path d="M0 190H200V290H0Z"/>${person}`,
- `<path d="M0 209L200 176V290H0Z"/>${times(6,i=>`<path d="M${15+i*35} 0v${60+i*43%65}" stroke="#${light}"/><circle cx="${15+i*35}" cy="${60+i*43%65}" r="4" fill="#${light}"/>`)}${person}<g transform="translate(25 -9)">${person}</g>`,
- `${tree}<path d="M0 195Q80 156 200 195V290H0Z"/><g transform="translate(2 -32)">${person}</g>`,
- `<path d="M0 192H200V290H0Z"/>${waves}<path d="M100 80L55 164H100Z M107 96L141 164H107Z" fill="white"/><path d="M43 168H150L128 183H61Z"/>`,
- `${towers}<path d="M50 120Q100 44 150 120Z"/><path d="M100 113V173" stroke="#${ink}" stroke-width="3"/>${person}`,
- `<path d="M0 204L58 132 100 173 150 114 200 178V290H0Z"/>${times(7,i=>`<path d="M${30+i*21} ${65+i*23%37}q7 -6 14 0q6 -7 12 -3q-7 -1 -12 7z"/>`)}`]
- return `<svg aria-hidden="true" viewBox="0 0 200 285" preserveAspectRatio="${wide?'xMidYMid slice':'xMidYMid meet'}"><defs><linearGradient id="${n}" x2="0" y2="1"><stop stop-color="#${ink}"/><stop offset=".54" stop-color="#${sky}"/><stop offset=".85" stop-color="#${light}"/></linearGradient></defs><rect width="200" height="285" fill="url(#${n})"/>${star}${moon}<g fill="#${ink}">${scenes[k]}</g></svg>`
-}
+let processing=false
+document.addEventListener("change",async e=>{
+ const input=e.target
+ if(input.id!=='file'||!input.files.length)return
+ const f=input.files[0],form=input.form
+ processing=true;input.disabled=true
+ try{
+ if(f.size>1000000||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('1MB 이하 JPG, PNG, WebP 파일을 선택하세요.')
+ const im=await createImageBitmap(f)
+ const w=Math.min(im.width,im.height*.75),h=w*4/3
+ if(w<300){im.close();throw Error('최소 300×400px 이미지가 필요해요.')}
+ const canvas=document.createElement('canvas')
+ canvas.width=Math.floor(Math.min(600,w)/3)*3;canvas.height=canvas.width*4/3
+ const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
+ ctx.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,canvas.width,canvas.height);im.close()
+ for(let q=92;q>=20;q-=6){
+ const url=canvas.toDataURL('image/jpeg',q/100)
+ if(atob(url.split(',')[1]).length<=200000){
+ if(!form.isConnected)return
+ form.dataset.coverSaved="no";form.elements.cover.value=url;$('#preview').src=url;changed();return
+ }}
+ throw Error('압축에 실패했어요. 다른 이미지를 선택하세요.')
+ }catch(err){input.value='';say(err.message)}finally{processing=false;input.disabled=false}
+})
 const $=q=>document.querySelector(q),root=$('main')
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const btn=(a,t,v='',cl='')=>`<button type="button" class="${cl}" data-a="${a}" data-v="${esc(v)}">${esc(t)}</button>`
 let data,view='home',id,chapters=[],idx=0,size=18,dirty=false,working=false,saveTimer,saving,toastTimer,slide,heroIndex=0,tab='pending',management,edition=0
 const names=['일','월','화','수','목','금','토']
 function say(s){clearTimeout(toastTimer);$('#toast').textContent=s;toastTimer=setTimeout(()=>$('#toast').textContent='',4000)}
-function grid(list){
- return list.length?`<div class="grid">${list.map(b=>`<button class="card" data-a="open" data-v="${esc(b.id)}"><span class="poster">${art(b.color)}<span class="spine"></span><i>WANSAN</i><b>${esc(b.name)}</b></span><span class="txt"><strong>${esc(b.name)}</strong><small>${esc(b.pen)} · ${b.count}화${b.done?' 완결':''}</small>${b.pick?'<span class="tag pick">사서 PICK</span>':b.best?'<span class="tag">BEST</span>':''}</span></button>`).join('')}</div>`:'<section>아직 작품이 없어요.</section>'
+function grid(list,rows=false){
+ return list.length?`<div class="grid ${rows?"listing":""}">${list.map(b=>`<button class="card" data-a="open" data-v="${esc(b.id)}"><span class="poster"><img src="${esc(b.cover)}" alt=""></span><span class="txt"><strong>${esc(b.name)}</strong><small>${esc(b.pen)} · ${b.count}화${b.done?' 완결':''}</small>${b.pick?'<span class="tag pick">사서 PICK</span>':b.best?'<span class="tag">BEST</span>':''}</span></button>`).join('')}</div>`:'<section>아직 작품이 없어요.</section>'
 }
 function shuffle(xs){const out=xs.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
 async function refresh(){
- data=await apiCall('list')
+ const prev=new Map((data?.cards||[]).map(x=>[x.id,x]))
+ data=await apiCall('list',prev.size?{known:Object.fromEntries([...prev].map(([k,x])=>[k,x.date]))}:{})
+ for(const b of data.cards)if(b.cover===null)b.cover=prev.get(b.id)?.cover
  const tabs={home:'홈',all:'챌린지리그',best:'베스트리그'}
  if(data.role!=='guest')tabs.shelf='나의 서재'
  if(data.role==='writer')tabs.desk='작가의 방'
  if(data.role==='admin')tabs.manage='관리자'
  $('nav').innerHTML=Object.entries(tabs).map(([k,t])=>btn(k,t,'',view===k?'here':'')).join('')
- $('#auth').innerHTML=$('#demo')?'<small>시연용</small>':data.role==='guest'?(cfg.clientId&&cfg.policy?btn('login','Google 로그인'):'<small>Google 로그인 준비 중</small>'):btn('logout','로그아웃')
- $('.logo').innerHTML='<b>W</b>나도 <em>'+esc(data.name)+' 웹소설</em> 작가'
+ $('#auth').innerHTML=$('#demo')?'':data.role==='guest'?btn('login','Google 로그인'):btn('logout','로그아웃')
+ $('.logo').innerHTML='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg>나도 <em>'+esc(data.name)+' 웹소설</em> 작가'
  document.title='나도 '+data.name+' 웹소설 작가'
  $('footer').innerHTML=esc(data.name)+'학교 도서관 · 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')
 }
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
  const hero=$('#hero');if(!hero)return
- if(!list.length){hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><p>첫 회가 승인되면 이곳에서 만날 수 있어요.</p><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
+ if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><p>첫 회가 승인되면 이곳에서 만날 수 있어요.</p><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
  heroIndex=(heroIndex+list.length)%list.length
  const b=list[heroIndex]
- hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div>${art(b.color,true)}`
+ hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div><img class="backdrop" src="${esc(b.cover)}" alt=""><img class="feature" src="${esc(b.cover)}" alt="">`
 }
 async function page(v){
  clearInterval(slide);view=v;await refresh()
@@ -123,17 +175,17 @@ async function page(v){
  if(v!=='search')$('#search').value=''
  const notice=[data.notice,!data.open?'현재 연재 접수 및 독자 평가가 쉬고 있습니다.':''].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
  if(v==='home'){
- root.innerHTML=notice+`<div class="frame"><section class="hero" id="hero"></section><aside><span class="tag">도서관 안내</span><h3 style="margin-top:10px">우리 학교 웹소설</h3><p>작품은 누구나 읽을 수 있어요. 로그인하고 마음에 드는 이야기를 구독해 보세요.</p><p><strong>${days}요일</strong>　새 원고 접수<br><strong>일요일 20시</strong>　평가 마감</p>${btn('all','전체 작품 둘러보기 →','','on')}</aside></div>`+
- '<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+(best.length?grid(best.slice(0,6)):'<section>일요일 오후 8시 평가 마감 후 선정작을 소개합니다.</section>')+
- '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all.slice(0,6))
+ root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${all[1]?.id}"><img src="${all[1]?.cover}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
+ '<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+(best.length?grid(best.slice(0,6),true):'<section>일요일 오후 8시 평가 마감 후 선정작을 소개합니다.</section>')+
+ '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all)
  banner();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slide=setInterval(()=>{if($('#hero')&&!$('#hero').matches(':hover,:focus-within')){heroIndex++;banner()}},7500)
- }else if(v==='best')root.innerHTML=heading+`<p>${esc(data.week)} · 주간 신규 구독 × ${data.sub} + 좋아요 × ${data.like} · 상위 ${data.rate}% (동점 포함)</p>`+grid(best)
+ }else if(v==='best')root.innerHTML=heading+`<p>${esc(data.week)} · 주간 신규 구독 × ${data.sub} + 좋아요 × ${data.like} · 상위 ${data.rate}% (동점 포함)</p>`+grid(best,true)
  else if(v==='all')root.innerHTML='<h2>챌린지리그 · 전체 작품</h2>'+grid(shuffle(all))
  else if(v==='search'){const query=$('#search').value.trim().toLowerCase();root.innerHTML='<h2>검색 결과</h2>'+grid(all.filter(b=>(b.name+' '+b.pen).toLowerCase().includes(query)))}
  else if(v==='shelf')root.innerHTML='<h2>나의 서재 · 구독 작품</h2>'+grid(all.filter(b=>b.sub))
  else if(v==='desk')await desk()
  else if(v==='manage')await manage()
- else if(v==='privacy')root.innerHTML='<section class="reader"><h2>개인정보·이용 안내</h2><p>필명, 작품 소개, 원고, 작가의 말은 인터넷에서 누구나 볼 수 있습니다. 실명과 연락처는 쓰지 마세요. 창작물의 권리는 작가에게 있습니다.</p><p>개인 Gmail 인증으로 이용자를 구분합니다. 인증 이메일은 로그인 세션에 사용하며 작가 이메일과 필명은 권한 관리를 위해 보관합니다. 구독·좋아요와 신고에는 계정에서 만든 식별값을 사용합니다.</p><p>학교 담당자에게 게시 중단과 정보 삭제를 요청할 수 있습니다. 백업은 30일간 유지하는 설정입니다.</p><p>'+esc(window.WANSAN?.policy||'시연용입니다. 실제 학생 정보는 입력하지 마세요.')+'</p>'+btn('home','홈으로')+'</section>'
+ else if(v==='privacy')root.innerHTML='<section class="reader"><h2>개인정보·이용 안내</h2><p>표지, 필명, 작품 소개, 원고, 작가의 말은 인터넷에서 누구나 볼 수 있습니다. 실명과 연락처는 쓰지 마세요. 창작물의 권리는 작가에게 있습니다.</p><p>개인 Gmail 인증으로 이용자를 구분합니다. 인증 이메일은 로그인 세션에 사용하며 작가 이메일과 필명은 권한 관리를 위해 보관합니다. 구독·좋아요와 신고에는 계정에서 만든 식별값을 사용합니다.</p><p>학교 담당자에게 게시 중단과 정보 삭제를 요청할 수 있습니다. 백업은 30일간 유지하는 설정입니다.</p><p>'+esc(window.WANSAN?.policy||'시연용입니다. 실제 학생 정보는 입력하지 마세요.')+'</p>'+btn('home','홈으로')+'</section>'
 }
 async function detail(read=false){
  clearInterval(slide)
@@ -144,7 +196,7 @@ async function detail(read=false){
  const actions=data.role==='guest'?'<small>로그인하면 구독·좋아요와 신고가 가능해요.</small>':b.own||!data.open?'':btn('sub',b.sub?'구독 중':'구독하기','',b.sub?'on':'')+btn('like',b.like?'♥ 좋아요':'♡ 좋아요','',b.like?'on':'')
  root.innerHTML=`<section class="reader">${btn(read?'detail':view,read?'← 회차 목록':'← 돌아가기')}<h2>${esc(b.name)}</h2><small>${esc(b.pen)} · 총 ${chapters.length}화 ${b.done?'완결':''}</small>
  ${read?`<div class="row regular"><select aria-label="회차 이동" id="jump">${chapters.map((x,i)=>'<option '+(i===idx?'selected':'')+' value="'+i+'">'+(i+1)+'화</option>').join('')}</select>${btn('font','가−',-1)}${btn('font','가+',1)}</div><h2>${idx+1}화. ${esc(c.title)}</h2><div class="prose" style="font-size:${size}px">${esc(c.body)}</div>${c.note?'<p>작가의 말 · '+esc(c.note)+'</p>':''}<div class="row">${idx?btn('ep','이전화',idx-1):''}${idx+1<chapters.length?btn('ep','다음화',idx+1,'on'):''}${data.role!=='guest'?btn('report','이 회차 신고'):''}</div>`:
- `<p class="regular">${esc(b.intro)}</p><div class="row">${actions}</div><h2>회차 목록</h2>${chapters.map((c,i)=>btn('ep',(i+1)+'화  '+c.title,i,'ep')).join('')}`}</section>`
+ `<img class="proof" src="${esc(b.cover)}" alt="작품 표지"><p class="regular">${esc(b.intro)}</p><div class="row">${actions}</div><h2>회차 목록</h2>${chapters.map((c,i)=>btn('ep',(i+1)+'화  '+c.title,i,'ep')).join('')}`}</section>`
 }
 const fieldUI=(key,label,val,len,rows)=>`<label>${label}${rows?`<textarea name="${key}" maxlength="${len}" rows="${rows}">${esc(val)}</textarea>`:`<input name="${key}" maxlength="${len}" value="${esc(val)}">`}</label>`
 async function desk(i){
@@ -157,9 +209,10 @@ async function desk(i){
  root.innerHTML+=`<section class="formwidth">${!w&&b?'<div class="row">'+b.chapters.map((_,j)=>btn('edit',j+1+'화 수정',j)).join('')+btn('edit','새 회차',b.chapters.length)+'</div>':''}
  <h2>${n+1}화 집필</h2><p class="warn">${esc(w?.feedback)}</p>
  <form id="work" data-i="${n}" data-id="${esc(b?.id)}" data-rev="${r.rev}">${fieldUI('name','작품명',info.name,40)}${fieldUI('intro','작품 소개',info.intro,220,2)}
- <details><summary>표지 선택 · 12종</summary><div class="pal">${palette.map((_,j)=>`<button type="button" aria-label="${j+1}번 표지" class="${j===(info.color||0)?'chosen':''}" data-a="color" data-v="${j}">${art(j)}</button>`).join('')}</div></details>
- <input type="hidden" name="color" value="${info.color||0}">
- ${fieldUI('title','회차 제목',c.title,50)}${fieldUI('body','본문 (최대 '+data.length+'자)',c.body,data.length,13)}${fieldUI('note','작가의 말 (선택)',c.note,120)}
+ <label>작품 제목이 들어간 표지 · 필수<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<small>JPG·PNG·WebP 1MB 이하 · 최소 300×400px · 600×800px 권장 · 가운데를 기준으로 잘라요.</small>
+<input type="hidden" name="cover" value="${esc(info.cover)}"><img class="proof" id="preview" ${info.cover?'src="'+esc(info.cover)+'"':''} alt="">
+${fieldUI('title','회차 제목',c.title,50)}${fieldUI('body','본문 (최대 '+data.length+'자)',c.body,data.length,13)}${fieldUI('note','작가의 말 (선택)',c.note,120)}
  ${n===(b?.chapters.length||0)?'<label><input type="checkbox" name="finish" '+(w?.finish?'checked':'')+'> 이번 회차로 완결 신청</label>':''}
  <p class="muted">승인 후 외부인도 읽을 수 있어요. 실명과 연락처는 쓰지 마세요. 직접 쓴 글만 제출하세요.</p>
  <p id="saved" aria-live="polite">${w?'저장된 원고를 불러왔습니다.':''}</p>${btn('draft','임시저장')} ${r.canSend?btn('submit','승인 요청','','on'):'<small>'+(r.todayUsed?'오늘은 이미 제출했어요.':'지정된 연재일에 제출할 수 있어요.')+'</small>'}</form></section>`
@@ -174,11 +227,15 @@ async function persist(submit){
  if(saving)await saving
  const f=$('#work');if(!f)return
  const rev=edition,p=Object.fromEntries(new FormData(f))
+ if(processing&&submit)throw Error('이미지를 처리하고 있어요.')
+ if(submit&&!p.cover)throw Error('먼저 작품 표지를 등록하세요.')
+ const sent=p.cover
+ if(f.dataset.coverSaved==='yes')delete p.cover
  if(submit)f.inert=true
  $('#saved').textContent='저장 중…'
  saving=apiCall('save',{...p,id:f.dataset.id,rev:+f.dataset.rev,color:+p.color,i:+f.dataset.i,submit,finish:!!p.finish})
  try{
-  const out=await saving;if(!f.isConnected)return;f.dataset.rev=out.rev;f.dataset.id=out.id
+  const out=await saving;if(!f.isConnected)return;f.dataset.rev=out.rev;f.dataset.id=out.id;if(sent===f.elements.cover.value)f.dataset.coverSaved='yes'
   if(rev===edition){dirty=false;$('#saved').textContent='저장 완료 · '+new Date().toLocaleTimeString('ko-KR')}
  }catch(e){if(!f.isConnected)return;$('#saved').textContent='저장 실패 · '+e.message;throw e}
  finally{saving=null;f.inert=false}
@@ -191,7 +248,7 @@ async function manage(){
  if(m.faults.length)out+='<section class="warn">자료 오류 · '+esc(m.faults.join(', '))+'</section>'
  if(tab==='pending')out+=queue.map(b=>{
  const w=b.work
- return `<section><strong>${esc(w.info.name)} · ${esc(w.info.pen)}</strong><p>${esc(w.info.intro)}</p>${w.i+1}화 ${esc(w.title)} ${w.finish?' · 완결 요청':''}<div class="prose">${esc(w.body)}</div><p>${esc(w.note)}</p><label><input type="checkbox">표현·개인정보·저작권 검토 완료</label><div class="row">${btn('approve','승인',b.id,'on')}${btn('return','수정 요청',b.id)}</div></section>`
+ return `<section><img class="proof" src="${esc(w.info.cover)}" alt="표지"><strong>${esc(w.info.name)} · ${esc(w.info.pen)}</strong><p>${esc(w.info.intro)}</p>${w.i+1}화 ${esc(w.title)} ${w.finish?' · 완결 요청':''}<div class="prose">${esc(w.body)}</div><p>${esc(w.note)}</p><label><input type="checkbox">표지·표현·개인정보·저작권 검토 완료</label><div class="row">${btn('approve','승인',b.id,'on')}${btn('return','수정 요청',b.id)}</div></section>`
  }).join('')||'<section>대기 원고가 없습니다.</section>'
  if(tab==='members')out+='<section><form id="add">'+fieldUI('email','개인 Gmail 주소','',100)+fieldUI('pen','필명','',16)+btn('register','작가 등록','','on')+'</form></section>'+members.map(x=>`<section class="row"><strong>${esc(x.pen)}</strong> ${esc(x.email)} ${x.idle||m.books.some(b=>b.owner===x.id&&b.idle)?'<span class="warn">미연재 · 참여 의사 확인</span>':''}${btn('rename','필명 수정',x.id)}${btn('revoke','해제',x.id)}</section>`).join('')
  if(tab==='books')out+=m.books.filter(b=>b.info||b.deleted).map(b=>`<section class="row"><strong>${esc(b.info?.name||'비공개')}</strong> ${esc(b.info?.pen)} · ${b.deleted?'삭제됨':b.hidden?'숨김':b.done?'완결':'공개'} ${b.enabled?'':'· 권한 해제'} ${b.deleted?btn('deleted','복원',b.id):btn('pick',b.pick?'PICK 해제':'사서 PICK',b.id)+btn('hidden',b.hidden?'공개':'숨김',b.id)+btn('deleted','삭제',b.id,'warn')}</section>`).join('')||'<section>관리할 작품이 없습니다.</section>'
@@ -210,7 +267,7 @@ async function manage(){
 }
 async function act(el){
  const a=el.dataset.a,v=el.dataset.v
- if(a==='color'){$('.chosen')?.classList.remove('chosen');el.classList.add('chosen');$('#work [name=color]').value=v;changed();return}
+ 
  if(a==='logout'){
   if((dirty||saving)&&!confirm('저장되지 않은 글이 있습니다. 취소하면 원고를 복사하거나 저장할 수 있습니다. 저장 완료를 기다리지 않고 로그아웃할까요?'))return
   clearTimeout(saveTimer);clearInterval(slide);dirty=false;edition++
@@ -268,7 +325,7 @@ async function busy(fn){
  }finally{working=false;document.body.classList.remove('busy')}
 }
 document.onclick=e=>{const el=e.target.closest('[data-a]');if(el)busy(()=>act(el))}
-document.oninput=e=>{if(e.target.closest('#work'))changed()}
+document.oninput=e=>{if(e.target.id!=='file'&&e.target.closest('#work'))changed()}
 document.onchange=e=>{if(e.target.id==='jump')busy(()=>act({dataset:{a:'ep',v:e.target.value}}))}
 $('#search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)busy(()=>act({dataset:{a:'search'}}))}
 document.onsubmit=e=>e.preventDefault()
