@@ -173,7 +173,7 @@ async function page(v){
  const all=data.cards,best=all.filter(b=>b.best),days=data.days.map(d=>names[d]).join('·')
  const heading='<h2>이주의 베스트리그 선정작</h2>'
  if(v!=='search')$('#search').value=''
- const notice=[data.notice,!data.open?'현재 연재 접수 및 독자 평가가 쉬고 있습니다.':''].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
+ const notice=[data.notice].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
  if(v==='home'){
  root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${all[1]?.id}"><img src="${all[1]?.cover}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
  '<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+(best.length?grid(best.slice(0,6),true):'<section>일요일 오후 8시 평가 마감 후 선정작을 소개합니다.</section>')+
