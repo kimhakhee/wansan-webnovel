@@ -89,13 +89,20 @@ body:has(#question[open]) #progress{display:none}
 <main>작품을 불러오고 있어요…</main><footer>완산중학교 도서관 · 작품은 인터넷에 공개됩니다.</footer>
 <div id="progress" role="progressbar" aria-label="불러오는 중"></div><dialog id="question" aria-labelledby="questionText"><form method="dialog"><p id="questionText"></p><textarea id="answer" aria-labelledby="questionText" rows="3"></textarea><div class="row"><button value="cancel" autofocus>취소</button><button value="ok" class="on">확인</button></div></form></dialog><div id="toast" role="status"></div><script>window.WANSAN={"endpoint":"https://script.google.com/macros/s/AKfycbxfnpPIXKB14qrGP_SlrW-e30D_FfwCQkslbbxIh9PY0uExfKoghdBSQTxPJcCsgscYcw/exec","redirect":"https://kimhakhee.github.io/wansan-webnovel/","clientId":"946023903181-1ahsdp0hi3l8e2u2ddic8ov4khslpkg0.apps.googleusercontent.com","policy":"교직원 로그인 시험 중입니다. 학생은 운영 안내 전까지 로그인하지 마세요. 개인 Gmail 주소로 권한을 확인하며 로그인 세션은 최대 1시간 유지됩니다. 작가 등록 시 이메일과 필명을 저장합니다. 승인된 글과 필명은 인터넷에 공개됩니다. 문의 및 삭제 요청은 완산중학교 도서관으로 해 주세요."}</script><script>
 
-const cfg=window.WANSAN
-let sid=sessionStorage.getItem('ws2sid')||''
+const cfg=window.WANSAN||{}
+const storage={
+ getItem(k){try{return sessionStorage.getItem(k)}catch{return null}},
+ setItem(k,v){try{sessionStorage.setItem(k,v);return sessionStorage.getItem(k)===v}catch{return false}},
+ removeItem(k){try{sessionStorage.removeItem(k)}catch{}}
+}
+const storageWarning='로그인하려면 브라우저의 사이트 저장 공간을 허용하고 일반 브라우저에서 열어 주세요.'
+let sid=storage.getItem('ws2sid')||''
+if(!/^[a-f0-9]{64}$/.test(sid)){sid='';storage.removeItem('ws2sid')}
 const enc=x=>btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 async function login(){
  if(!cfg.clientId||!cfg.redirect)throw Error('Google 로그인 설정이 필요합니다.')
  const state=crypto.randomUUID(),verifier=enc(crypto.getRandomValues(new Uint8Array(48)))
- sessionStorage.setItem('ws2auth',JSON.stringify({state,verifier,route:location.hash}))
+ if(!storage.setItem('ws2auth',JSON.stringify({state,verifier,route:location.hash})))throw Error(storageWarning)
  const challenge=enc(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({
  client_id:cfg.clientId,redirect_uri:cfg.redirect,response_type:'code',scope:'openid email',prompt:'select_account',state,code_challenge:challenge,code_challenge_method:'S256'})
@@ -113,41 +120,61 @@ async function apiCall(a,p={}){
  try{out=JSON.parse(body)}catch(_){throw Error('서버 응답 형식 오류입니다. 관리자에게 웹 앱 배포 설정 확인을 요청하세요.')}
  if(!out||typeof out!=='object'||Array.isArray(out))throw Error('서버 응답이 올바르지 않습니다.')
  if(typeof out.error==='string'&&out.error){
-  if(out.expired===true||out.error.startsWith('로그인이 만료')){sid='';sessionStorage.removeItem('ws2sid')}
+  if(out.expired===true||out.error.startsWith('로그인이 만료')){sid='';storage.removeItem('ws2sid')
+   if($('#work'))$('#auth').innerHTML=btn('login','다시 로그인')
+   throw Object.assign(Error(out.error),{expired:true})}
   throw Error(out.error)
  }
  if(!Object.hasOwn(out,'value')||out.error!==undefined)throw Error('서버 응답에 결과가 없습니다.')
  return out.value
 }
 async function boot(){
- let route=location.hash
+ let route=location.hash,message=''
  const q=new URLSearchParams(location.search)
  if(q.has('code')||q.has('error')){
   history.replaceState({},'',location.pathname)
-  const auth=JSON.parse(sessionStorage.getItem('ws2auth')||'{}');sessionStorage.removeItem('ws2auth')
-  if(!auth.state||q.get('state')!==auth.state||!q.has('code'))throw Error('로그인이 취소되었거나 만료됐습니다.')
-  sid=await apiCall('login',{code:q.get('code'),verifier:auth.verifier})
-  sessionStorage.setItem('ws2sid',sid)
-  route=auth.route||route
-  if(route.startsWith('#'))history.replaceState({},'',location.pathname+route)
+  const raw=storage.getItem('ws2auth');storage.removeItem('ws2auth')
+  sid='';storage.removeItem('ws2sid')
+  try{
+   const auth=JSON.parse(raw||'{}')
+   if(!auth?.state||q.get('state')!==auth.state||!auth.verifier||q.has('error')||!q.get('code'))throw Error('로그인이 취소되었거나 만료됐습니다.')
+   const token=await apiCall('login',{code:q.get('code'),verifier:auth.verifier})
+   if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))throw Error('로그인 응답을 확인할 수 없습니다.')
+   if(!storage.setItem('ws2sid',token))throw Error(storageWarning)
+   sid=token
+   route=typeof auth.route==='string'&&auth.route.startsWith('#')?auth.route:''
+   history.replaceState({},'',location.pathname+route)
+  }catch(e){route='';message=e instanceof SyntaxError?'로그인 정보를 다시 확인해 주세요.':e.message}
  }
- await navigate(route)
+ try{await navigate(route)}catch(e){
+  if(!e.expired)throw e
+  message='로그인이 만료되어 공개 화면으로 돌아왔습니다.'
+  await guestHome()
+ }
+ if(message)say(message)
+}
+async function guestHome(){
+ management=null;chapters=[];data=null;id=null;tab='pending'
+ history.replaceState({},'',location.pathname)
+ root.textContent='작품을 불러오고 있어요…'
+ $('nav').innerHTML='';$('#auth').innerHTML=btn('login','Google 로그인')
+ await navigate('')
 }
 let processing=false
 document.addEventListener("change",async e=>{
  const input=e.target
  if(input.id!=='file'||!input.files.length)return
  const f=input.files[0],form=input.form
- processing=true;input.disabled=true
+ let im;processing=true;input.disabled=true
  try{
  if(f.size>1000000||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('1MB 이하 JPG, PNG, WebP 파일을 선택하세요.')
- const im=await createImageBitmap(f)
+ im=await createImageBitmap(f)
  const w=Math.min(im.width,im.height*.75),h=w*4/3
- if(w<300){im.close();throw Error('최소 300×400px 이미지가 필요해요.')}
+ if(w<300){throw Error('최소 300×400px 이미지가 필요해요.')}
  const canvas=document.createElement('canvas')
  canvas.width=Math.floor(Math.min(600,w)/3)*3;canvas.height=canvas.width*4/3
  const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
- ctx.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,canvas.width,canvas.height);im.close()
+ ctx.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,canvas.width,canvas.height);im.close();im=null
  for(let q=92;q>=20;q-=6){
  const url=canvas.toDataURL('image/jpeg',q/100)
  if(atob(url.split(',')[1]).length<=200000){
@@ -155,7 +182,7 @@ document.addEventListener("change",async e=>{
  form.dataset.coverSaved="no";form.elements.cover.value=url;$('#preview').src=url;changed();return
  }}
  throw Error('압축에 실패했어요. 다른 이미지를 선택하세요.')
- }catch(err){input.value='';say(err.message)}finally{processing=false;input.disabled=false}
+ }catch(err){input.value='';say(err.message)}finally{im?.close();processing=false;input.disabled=false}
 })
 const $=q=>document.querySelector(q),root=$('main')
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -187,7 +214,7 @@ function banner(){
  if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>'+esc(data.name)+'학교 도서관</small><h1>첫 이야기를 기다려요.</h1><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
  heroIndex=(heroIndex+list.length)%list.length
  const b=list[heroIndex]
- hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div><img class="backdrop" src="${esc(b.cover)}" alt=""><img class="feature" src="${esc(b.cover)}" alt="">`
+ hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(String(b.intro||'').slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div><img class="backdrop" src="${esc(b.cover)}" alt=""><img class="feature" src="${esc(b.cover)}" alt="">`
 }
 async function page(v){
  clearInterval(slide);view=v;await refresh()
@@ -197,7 +224,7 @@ async function page(v){
  if(v!=='search')$('#search').value=''
  const notice=[data.notice].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
  if(v==='home'){
- root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${esc(all[1]?.id)}"><img src="${all[1]?.cover}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
+ root.innerHTML=notice+`<div class="frame ${all.length<2?'single':''}"><section class="hero" id="hero"></section>${all.length<2?'':`<button class="side" data-a="open" data-v="${esc(all[1]?.id)}"><img src="${esc(all[1]?.cover)}" alt=""><span><small>챌린지리그</small><strong>${esc(all[1]?.name)}</strong>${esc(all[1]?.pen)}</span></button>`}</div>`+
  (best.length?'<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+grid(best.slice(0,6),true):'')+
  '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all)
  banner();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slide=setInterval(()=>{if($('#hero')&&!$('#hero').matches(':hover,:focus-within')){heroIndex++;banner()}},7500)
@@ -212,7 +239,7 @@ async function page(v){
 async function detail(read=false){
  clearInterval(slide)
  const b=data.cards.find(x=>x.id===id)
- if(!b){root.textContent='공개가 중단된 작품입니다.';return}
+ if(!b){root.innerHTML='<section>공개가 중단된 작품입니다. '+btn('home','홈으로 돌아가기')+'</section>';return}
  const c=read?await apiCall('chapter',{id,i:idx}):null
  if(read)chapters[idx].ref=c.ref
  const actions=data.role==='guest'?'<small>로그인하면 구독·좋아요와 신고가 가능해요.</small>':b.own||!data.open?'':btn('sub',b.sub?'구독 중':'구독하기','',b.sub?'on':'')+btn('like',b.like?'♥ 좋아요':'♡ 좋아요','',b.like?'on':'')
@@ -230,7 +257,7 @@ async function desk(i){
  const c=w||(b?.chapters[n]?await apiCall('chapter',{id:b.id,i:n}):{})
  root.innerHTML+=`<section class="formwidth">${!w&&b?'<div class="row">'+b.chapters.map((_,j)=>btn('edit',j+1+'화 수정',j)).join('')+btn('edit','새 회차',b.chapters.length)+'</div>':''}
  <h2>${n+1}화 집필</h2><p class="warn">${esc(w?.feedback)}</p>
- <form id="work" data-i="${n}" data-id="${esc(b?.id)}" data-rev="${r.rev}">${fieldUI('name','작품명',info.name,40)}${fieldUI('intro','작품 소개',info.intro,220,2)}
+ <form id="work" data-has-draft="${w?'yes':'no'}" data-i="${n}" data-id="${esc(b?.id)}" data-rev="${r.rev}">${fieldUI('name','작품명',info.name,40)}${fieldUI('intro','작품 소개',info.intro,220,2)}
  <label>작품 제목이 들어간 표지 · 필수<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <small>JPG·PNG·WebP 1MB 이하 · 최소 300×400px · 600×800px 권장 · 가운데를 기준으로 잘라요.</small>
 <input type="hidden" name="cover" value="${esc(info.cover)}"><img class="proof" id="preview" ${info.cover?'src="'+esc(info.cover)+'"':''} alt="">
@@ -238,6 +265,9 @@ ${fieldUI('title','회차 제목',c.title,50)}${fieldUI('body','본문 (최대 '
  ${n===(b?.chapters.length||0)?'<label><input type="checkbox" name="finish" '+(w?.finish?'checked':'')+'> 이번 회차로 완결 신청</label>':''}
  <p class="muted">승인 후 외부인도 읽을 수 있어요. 실명과 연락처는 쓰지 마세요. 직접 쓴 글만 제출하세요.</p>
  <p id="saved" aria-live="polite">${w?'저장된 원고를 불러왔습니다.':''}</p>${btn('draft','임시저장')} ${r.canSend?btn('submit','승인 요청','','on'):'<small>'+(r.todayUsed?'오늘은 이미 제출했어요.':'지정된 연재일에 제출할 수 있어요.')+'</small>'}</form></section>`
+ if(data.release==='3.2.1'&&!w?.returned){
+  $('#work').insertAdjacentHTML('beforeend','<span id="discardBox" '+(w?'':'hidden')+'>'+btn('discard','임시 원고 폐기')+'</span>')
+ }
  countBody()
 }
 function changed(){
@@ -248,19 +278,24 @@ function changed(){
 async function persist(submit){
  clearTimeout(saveTimer)
  if(saving)await saving
+ clearTimeout(saveTimer)
  const f=$('#work');if(!f)return
  const rev=edition,p=Object.fromEntries(new FormData(f))
+ if(!sid)throw Error('로그인이 만료됐습니다. 원고를 내려받은 뒤 다시 로그인하세요.')
  if(processing&&submit)throw Error('이미지를 처리하고 있어요.')
  if(submit&&!p.cover)throw Error('먼저 작품 표지를 등록하세요.')
+ for(const k of ['body','intro'])p[k]=p[k].replace(/\r\n?/g,'\n')
  const sent=p.cover
  if(f.dataset.coverSaved==='yes')delete p.cover
  if(submit)f.inert=true
  $('#saved').textContent='저장 중…'
  saving=apiCall('save',{...p,id:f.dataset.id,rev:+f.dataset.rev,i:+f.dataset.i,submit,finish:!!p.finish})
  try{
-  const out=await saving;if(!f.isConnected)return;f.dataset.rev=out.rev;f.dataset.id=out.id;if(sent===f.elements.cover.value)f.dataset.coverSaved='yes'
-  if(rev===edition){dirty=false;$('#saved').textContent='저장 완료 · '+new Date().toLocaleTimeString('ko-KR')}
- }catch(e){if(!f.isConnected)return;$('#saved').textContent='저장 실패 · '+e.message;throw e}
+  const out=await saving;if(!f.isConnected)return;f.dataset.rev=out.rev;f.dataset.id=out.id;if(!submit){f.dataset.hasDraft='yes';if($('#discardBox'))$('#discardBox').hidden=false}if(sent===f.elements.cover.value)f.dataset.coverSaved='yes'
+  if(rev===edition){$('#rescue')?.remove();dirty=false;$('#saved').textContent='저장 완료 · '+new Date().toLocaleTimeString('ko-KR')}
+ }catch(e){if(!f.isConnected)return;$('#saved').textContent='저장 실패 · '+e.message
+  if(!$('#rescue'))$('#saved').insertAdjacentHTML('afterend','<div id="rescue">'+btn('download','원고 내려받기')+'</div>')
+  throw e}
  finally{saving=null;if(!working)f.inert=false}
 }
 async function manage(){
@@ -271,6 +306,7 @@ async function manage(){
  if(m.faults.length)out+='<section class="warn">자료 오류 · '+esc(m.faults.join(', '))+'</section>'
  if(tab==='pending')out+=queue.map(b=>{
  const w=b.work
+ if(!w.info?.cover||!w.info.name||!w.title||!w.body)return '<section class="warn">자료가 불완전하여 승인할 수 없습니다. '+esc(b.pen)+' · '+esc(b.id)+'</section>'
  return `<section><img class="proof" src="${esc(w.info.cover)}" alt="표지"><strong>${esc(w.info.name)} · ${esc(w.info.pen)}</strong><p>${esc(w.info.intro)}</p>${w.i+1}화 ${esc(w.title)} ${w.finish?' · 완결 요청':''}<div class="prose">${esc(w.body)}</div><p>${esc(w.note)}</p><label><input type="checkbox">표지·표현·개인정보·저작권 검토 완료</label><div class="row">${btn('approve','승인',b.id,'on')}${btn('return','수정 요청',b.id)}</div></section>`
  }).join('')||'<section>대기 원고가 없습니다.</section>'
  if(tab==='members')out+='<section><form id="add">'+fieldUI('email','개인 Gmail 주소','',100)+fieldUI('pen','필명','',16)+btn('register','작가 등록','','on')+'</form></section>'+members.map(x=>`<section class="row"><strong>${esc(x.pen)}</strong> ${esc(x.email)} ${x.idle||m.books.some(b=>b.owner===x.id&&b.idle)?'<span class="warn">미연재 · 참여 의사 확인</span>':''}${btn('rename','필명 수정',x.id)}${btn('revoke','해제',x.id)}</section>`).join('')
@@ -288,24 +324,52 @@ async function manage(){
  }
  root.innerHTML=out
 }
+function downloadDraft(){
+ const f=$('#work');if(!f)return
+ const body=['name','intro','title','body','note'].map((k,i)=>['작품명','소개','회차 제목','본문','작가의 말'][i]+'\n'+f.elements[k].value).join('\n\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff',body],{type:'text/plain;charset=utf-8'}));a.download='웹소설-미저장원고.txt';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+async function leaveDraft(){
+ if(processing)throw Error('표지 처리가 끝나면 다시 이동하세요.')
+ clearTimeout(saveTimer)
+ try{await flushDraft()}catch(e){
+  if(!dirty||!$('#work'))throw e
+  if(!await ask('저장하지 못했습니다. '+e.message+'\n확인을 누르면 본문과 소개 등을 텍스트 파일로 내려받습니다. 표지 이미지는 별도 보관하세요.'))throw e
+  downloadDraft()
+  if(!await ask('다운로드한 원고를 확인했나요? 확인을 누르면 저장되지 않은 변경을 버리고 이동합니다. 취소하면 편집을 계속합니다.'))throw e
+  dirty=false;edition++;clearTimeout(saveTimer)
+ }
+}
 async function act(el){
  const a=el.dataset.a,v=el.dataset.v
  
+ if(a==='download'){downloadDraft();return}
+ if(a==='discard'){
+  const form=$('#work')
+  if(!form||processing||!sid)return
+  if(!await ask('이 임시저장 원고와 현재 입력을 폐기할까요? 게시된 회차는 유지됩니다.'))return
+  clearTimeout(saveTimer);if(saving)await saving
+  if(form.dataset.id&&form.dataset.hasDraft==='yes')await apiCall('discard',{id:form.dataset.id,rev:+form.dataset.rev})
+  dirty=false;edition++;root.textContent='임시 원고를 폐기했습니다.';await desk();return
+ }
  if(a==='logout'){
-  if((dirty||saving)&&!await ask('저장되지 않은 글이 있습니다. 취소하면 원고를 복사하거나 저장할 수 있습니다. 저장 완료를 기다리지 않고 로그아웃할까요?'))return
+  await leaveDraft()
   clearTimeout(saveTimer);clearInterval(slide);dirty=false;edition++
   const revoke=apiCall('logout').then(()=>true,()=>false)
-  sid='';sessionStorage.removeItem('ws2sid');sessionStorage.removeItem('ws2auth')
+  sid='';storage.removeItem('ws2sid');storage.removeItem('ws2auth')
   management=null;chapters=[];id=null;data=null;tab='pending';saving=null
   root.textContent='이 기기에서 로그아웃했습니다.';$('nav').innerHTML='';$('#auth').innerHTML=btn('login','Google 로그인');$('#search').value=''
   const revoked=await revoke
   if(!revoked)say('이 기기에서는 로그아웃했지만 서버 세션 종료는 확인하지 못했습니다.')
   history.replaceState({},'',location.pathname);await page('home');remember();return
  }
- if(!['draft','submit'].includes(a))await flushDraft()
+ if(!['draft','submit'].includes(a))await leaveDraft()
+ if(!sid&&data&&data.role!=='guest'){await guestHome();if(a!=='login')return}
  if(routes.includes(a)||['open','detail','ep'].includes(a)){
   const dest=routes.includes(a)?'#'+a:'#book='+encodeURIComponent(a==='open'?v:id)+(a==='ep'?'&ep='+v:'')
-  if(el.closest?.('.reader')&&(history.state?.previous||'#home')===dest&&history.state?.previous!==undefined){history.back();return}
+  if(el.closest?.('.reader')&&history.state?.previous!==undefined&&((history.state.previous||'#home')===dest||(dest==='#search'&&history.state.previous.startsWith('#search&')))){history.back();return}
   return navigate(dest,true)
  }
  if(a==='login'){if(!cfg.policy)throw Error('학교 이용 안내 및 개인정보 처리방침을 먼저 설정하세요.');if(await ask(cfg.policy+'\n\n개인 Gmail로 로그인할까요?'))await login();return}
@@ -323,16 +387,17 @@ async function act(el){
  if(a==='settings'){
  const f=new FormData($('#settings'))
  p={...Object.fromEntries(f),version:management.settings.version,pause:f.has('pause'),days:f.getAll('day').map(Number),terms:[...document.querySelectorAll('.cycle')].map(x=>({start:x.querySelector('input').value,end:x.querySelectorAll('input')[1].value})).filter(x=>x.start||x.end)}
- for(const k of ['limit','length','rate','sub','like','idle'])p[k]=+p[k]
+ for(const k of ['limit','length','rate','sub','like','idle']){if(!/^\d+$/.test(p[k])||Number(p[k])<1)throw Error('운영 기준은 1 이상의 정수로 입력하세요.');p[k]=Number(p[k])}
  }else if(['register','rename','revoke'].includes(a)){
  command='member'
  const m=a==='register'?Object.fromEntries(new FormData($('#add'))):management.members.find(x=>x.id===v)
+ if(!m)throw Error('작가 목록을 다시 열어 주세요.')
  if(a==='revoke'&&!await ask('작가 권한을 해제하고 미승인 원고를 보류할까요?'))return
  const pen=a==='rename'?await ask('새 필명 (다음 원고에 적용)',m.pen,16):m.pen
  if(a==='rename'&&!pen)return
  p={email:m.email,pen,rev:management.members.find(x=>x.email===m.email.toLowerCase().trim())?.rev||0,on:a!=='revoke'}
  }else if(a!=='resolve'&&a!=='retry'){
- const b=management.books.find(x=>x.id===v);p.rev=b.rev;p.on=!b[a]
+ const b=management.books.find(x=>x.id===v);if(!b)throw Error('작품 목록을 다시 열어 주세요.');p.rev=b.rev;p.on=!b[a]
  if(a==='approve')p.checked=el.closest('section').querySelector('input').checked
  if(a==='return'&&!(p.feedback=await ask('수정 요청 내용','',200)))return
  if(a==='deleted'&&!await ask(p.on?'목록에서 삭제할까요?':'숨김 상태로 복원할까요?'))return
@@ -345,6 +410,10 @@ async function busy(fn){
  if(working)return
  working=true;document.body.classList.add('busy');const form=$('#work');if(form)form.inert=true
  try{await fn()}catch(e){
+ if(e.expired&&!dirty&&!saving&&(!sid)){
+  try{await guestHome();say('로그인이 만료되어 공개 화면으로 돌아왔습니다.');return}
+  catch{data=null}
+ }
  if(!data)root.innerHTML='<section>불러오지 못했습니다. '+btn('home','다시 열기')+'</section>'
  say(e.message)
  }finally{if(form)form.inert=false;working=false;document.body.classList.remove('busy');if(pendingRoute){pendingRoute=false;busy(restoreRoute)}}
@@ -359,6 +428,14 @@ function ask(message,initial=null,limit=150){
  const box=$('#question'),input=$('#answer'),editing=initial!==null
  $('#questionText').textContent=message
  input.hidden=!editing;input.disabled=!editing;input.maxLength=limit;input.value=initial??''
+ input.setCustomValidity('')
+ input.oninput=()=>input.setCustomValidity('')
+ box.querySelector('form').onsubmit=e=>{
+  if(editing&&e.submitter?.value==='ok'&&!input.value.trim()){
+   e.preventDefault();input.setCustomValidity('내용을 입력해 주세요.');input.reportValidity()
+  }
+ }
+ box.querySelector('[value=cancel]').formNoValidate=true
  box.returnValue=''
  return new Promise(resolve=>{
   box.onclose=()=>resolve(box.returnValue==='ok'?(editing?input.value.trim():true):null)
@@ -379,7 +456,7 @@ async function flushDraft(){
 }
 async function navigate(hash,push=false){
  const q=new URLSearchParams(hash.slice(1)),book=q.get('book')
- let target=routes.includes(hash.slice(1))?hash.slice(1):'home'
+ let target=q.has('search')?'search':routes.includes(hash.slice(1))?hash.slice(1):'home'
  const snapshot=push?{}:history.state||{}
  if(book){
   if(!push||!data){
@@ -387,30 +464,30 @@ async function navigate(hash,push=false){
    await refresh()
   }
   const found=data.cards.some(b=>b.id===book)
-  const list=found?await apiCall('read',{id:book}):[]
+  let list=[]
+  if(found){try{list=await apiCall('read',{id:book})}catch(e){if(!e.message.includes('비공개 작품'))throw e;data.cards=data.cards.filter(x=>x.id!==book)}}
   const ep=q.get('ep'),read=ep!==null&&/^\d+$/.test(ep)&&Number(ep)<list.length
   if(!push)$('#search').value=snapshot.query||''
   id=book;chapters=list;idx=read?Number(ep):0
   await detail(read)
   if(found&&ep!==null&&!read)say('해당 회차를 찾을 수 없어 목록을 열었습니다.')
  }else{
-  if(target==='search'&&!push)$('#search').value=snapshot.query||''
+  if(target==='search'&&!push)$('#search').value=q.get('q')||snapshot.query||''
   await page(target)
   target=view
  }
  if(push&&!pendingRoute){
-  const dest=book?hash:'#'+target
+  const dest=book?hash:target==='search'?'#search&q='+encodeURIComponent($('#search').value):'#'+target
   const state={from:view,query:$('#search').value,previous:location.hash}
   if(location.hash!==dest||(target==='search'&&state.query!==history.state?.query))history.pushState(state,'',dest)
  }
  remember();scrollTo(0,0)
 }
 async function restoreRoute(){
- try{await flushDraft()}catch(e){
+ try{await leaveDraft();await navigate(location.hash)}catch(e){
   if(lastURL)history.replaceState(lastState,'',lastURL)
   throw e
  }
- await navigate(location.hash)
 }
 window.onpopstate=()=>{
  if(working){pendingRoute=true;return}
