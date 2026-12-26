@@ -179,7 +179,7 @@ async function page(v){
  '<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+(best.length?grid(best.slice(0,6),true):'<section>일요일 오후 8시 평가 마감 후 선정작을 소개합니다.</section>')+
  '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all)
  banner();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slide=setInterval(()=>{if($('#hero')&&!$('#hero').matches(':hover,:focus-within')){heroIndex++;banner()}},7500)
- }else if(v==='best')root.innerHTML=heading+`<p>${esc(data.week)} · 주간 신규 구독 × ${data.sub} + 좋아요 × ${data.like} · 상위 ${data.rate}% (동점 포함)</p>`+grid(best,true)
+ }else if(v==='best')root.innerHTML=heading+`<p>${esc(data.week)}</p>`+grid(best,true)
  else if(v==='all')root.innerHTML='<h2>챌린지리그 · 전체 작품</h2>'+grid(shuffle(all))
  else if(v==='search'){const query=$('#search').value.trim().toLowerCase();root.innerHTML='<h2>검색 결과</h2>'+grid(all.filter(b=>(b.name+' '+b.pen).toLowerCase().includes(query)))}
  else if(v==='shelf')root.innerHTML='<h2>나의 서재 · 구독 작품</h2>'+grid(all.filter(b=>b.sub))
