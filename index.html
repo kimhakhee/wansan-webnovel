@@ -111,7 +111,7 @@ async function refresh(){
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
  const hero=$('#hero');if(!hero)return
- if(!list.length){hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><p>첫 회가 승인되면 이곳에서 만날 수 있어요.</p><a style="color:white" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
+ if(!list.length){hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><p>첫 회가 승인되면 이곳에서 만날 수 있어요.</p><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
  heroIndex=(heroIndex+list.length)%list.length
  const b=list[heroIndex]
  hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div>${art(b.color,true)}`
