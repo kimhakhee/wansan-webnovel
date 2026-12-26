@@ -151,7 +151,7 @@ async function desk(i){
  const r=await apiCall('desk'),b=r.book,w=b?.work
  root.innerHTML='<h2>'+esc(data.pen)+'의 작가의 방</h2>'
  if(!r.canStart||b?.hidden||w?.state==='pending'){
- root.innerHTML+='<section>'+(b?.hidden?'숨김 처리된 작품입니다.':w?.state==='pending'?'승인 대기 중 · 사서교사가 원고를 검토합니다.':'이번 학기에는 새 작품을 시작할 수 없습니다.')+'</section>';return}
+ root.innerHTML+='<section>'+(b?.hidden?'숨김 처리된 작품입니다.':w?.state==='pending'?'승인 대기 중 · 사서교사가 원고를 검토합니다.':!data.open?'지금은 연재 접수 기간이 아닙니다. 운영이 시작되면 새 작품을 쓸 수 있어요.':'이번 학기에는 이미 한 작품을 시작했어요. 새 작품은 다음 학기에 시작할 수 있습니다.')+'</section>';return}
  const n=w?.i??i??b?.chapters.length??0,info=w?.info||b?.info||{}
  const c=w||(b?.chapters[n]?await apiCall('chapter',{id:b.id,i:n}):{})
  root.innerHTML+=`<section class="formwidth">${!w&&b?'<div class="row">'+b.chapters.map((_,j)=>btn('edit',j+1+'화 수정',j)).join('')+btn('edit','새 회차',b.chapters.length)+'</div>':''}
