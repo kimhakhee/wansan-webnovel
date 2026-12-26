@@ -1,0 +1,514 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>나도 완산중 웹소설 작가</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#182d27;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:white;border-bottom:1px solid #dde6e1}main,header>div,footer{width:min(1080px,92%);margin:auto}button,select,input,textarea,a{font:inherit;color:inherit}button,a,select{background:white;border:1px solid #d5e1dc;padding:8px 15px;border-radius:10px;cursor:pointer;text-decoration:none;font-size:14px;font-weight:650}button:hover,a:hover{border-color:#008457;color:#00744c}.on,button.on:hover{background:#006848;color:white;border-color:transparent}.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.between{justify-content:space-between}.head{padding:18px 0}.logo{border:none;font-size:19px;font-weight:900;letter-spacing:-1px;padding:0}.logo b{background:#007550;color:white;padding:5px 9px;border-radius:9px;margin-right:8px}nav{display:flex;overflow:auto;gap:22px}nav button{white-space:nowrap;padding:10px 0;border:0;border-bottom:3px solid transparent;border-radius:0;color:#596c64}nav .here{color:#00704a;border-color:#00ae75}
+main{padding:24px 0}h1,h2,h3,p{margin:0 0 12px}h2{font-size:21px;letter-spacing:-.8px;margin-top:28px}small,footer{color:#62766d;font-size:13px}footer{padding:20px 0 45px}section,.panel{border-radius:18px;background:white;border:1px solid #e0e8e2;padding:22px;margin-bottom:16px}
+.hero{background:radial-gradient(ellipse at 100% 100%,#167456,transparent 70%),#103f34;color:white;padding:clamp(22px,4vw,46px);display:grid;grid-template-columns:1fr 26%;align-items:center;gap:24px;overflow:hidden}.hero small{color:#a0f3c8;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(24px,4vw,39px);letter-spacing:-1.5px;margin:9px 0 0}.hero p{color:#d5ebe2;max-width:520px;font-size:14px;margin:14px 0 22px}.hero button{background:#aff8ce;border:none;color:#123e31}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{padding:0;text-align:left;overflow:hidden;border-radius:15px;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-3px)}.cover{width:100%;aspect-ratio:1.55;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 20%,#ffffff33,transparent 55%),var(--c);color:#fff;font-size:44px}.cover:after,.cover:before{content:'';position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff42;top:22%;left:27%;box-shadow:0 0 0 16px #ffffff09,0 0 0 36px #ffffff09}.cover:before{top:-78%;left:-32%}.hero .cover{border:1px solid #ffffff55;box-shadow:5px 5px #eee8cb,10px 10px #112f29,0 15px 25px #0003;transform:rotate(8deg);border-radius:4px 11px 11px 4px;aspect-ratio:.8;width:65%;justify-self:center}.txt{padding:14px;font-weight:400;width:100%}.txt strong{display:block;font-size:16px;margin:4px 0}.tag{font-size:11px;background:#e5f7ed;color:#006845;border-radius:5px;padding:3px 6px;font-weight:800}.pick{color:#694599;background:#f2ebff}.intro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#5b6a64;font-size:13px;margin-top:7px}
+input,textarea{display:block;width:100%;padding:10px;border:1px solid #cfdbd5;border-radius:9px;margin:4px 0 14px}textarea{resize:vertical}input[type=checkbox]{display:inline;width:auto}.prose{white-space:pre-wrap;line-height:2;margin:25px 0}.reader{max-width:740px;margin:auto}.ep{display:block;width:100%;text-align:left;margin:8px 0}.warn{color:#a73e24}body.busy{pointer-events:none;opacity:.7}#demo{background:#e5f4eb;padding:6px;text-align:center;font-size:13px}#demo select{padding:4px}.panel{margin-top:16px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{display:block}.hero .cover{display:none}.logo{font-size:16px}.txt{padding:10px}.txt strong{font-size:14px}.cover{font-size:32px}section{padding:16px}nav{gap:16px}.head button{font-size:13px}.head .logo{font-size:16px}button{padding:7px 10px}}
+body{background:#f5f7f6;color:#192727;font-size:15px}header>div,main,footer{width:min(1160px,92%)}.head{padding:20px 0}.logo b{background:#00ad69}.logo em{font-style:normal;color:#009a5d}.head input{max-width:300px;border-radius:30px;margin:0 4px 0 auto;padding:9px 17px;background:#f7f9f8;font-size:14px}.hero{background:#123d37;position:relative;isolation:isolate;min-height:272px;grid-template-columns:59% 1fr;margin:0;border:0}.hero svg{position:absolute;right:0;top:0;height:100%;width:58%;z-index:-2}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b3934 0%,#0b3934 37%,transparent 92%);z-index:-1}.hero h1{font-size:clamp(23px,2.6vw,32px);line-height:1.3;margin-bottom:4px}.hero button{border-radius:40px}.hero .ar{background:#ffffff20;color:white;margin-left:5px}.hero p{margin:8px 0 17px}.frame{display:grid;grid-template-columns:1fr 255px;gap:20px}.frame aside{margin:0;padding:23px;background:white;border-radius:18px;border:1px solid #dae6df}.frame aside p{font-size:14px;color:#475f55}.frame h3{margin-bottom:8px}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.card{border:none;background:transparent;justify-content:start;border-radius:0}.card:hover{transform:translateY(-2px)}.card svg{display:block;width:100%}.poster{width:100%;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 4px 9px #182d2715}.poster .spine{position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent 2%,#fff1 3%,#0001 4%,transparent 6%),linear-gradient(transparent 45%,#060c1ad9)}.poster b{position:absolute;bottom:8%;left:10%;right:8%;color:white;letter-spacing:-.04em;line-height:1.25;font-size:clamp(16px,1.55vw,20px);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.poster i{position:absolute;top:8%;left:10%;font-style:normal;font-size:9px;letter-spacing:2px;color:white}.txt{padding:9px 1px}.txt strong{margin:1px 0;font-size:15px}.txt .tag{margin-left:4px}footer{border-top:1px solid #dce3dd}.formwidth{max-width:790px;margin:auto}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#153f33;color:white;border-radius:15px;z-index:90;width:max-content;max-width:92%}#toast:empty{display:none}.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 18px}.pal button{padding:2px;overflow:hidden}.pal svg{width:100%;display:block;border-radius:6px}.pal .chosen{border:3px solid #00a361;padding:0}.regular{margin:14px 0}.warn{color:#9d3019}.prose{font-family:system-ui,sans-serif}details{margin:10px 0}.muted{font-size:13px;color:#4c6960}.row label{flex:auto}input[type=checkbox]{accent-color:#006848}#demo{font-size:12px}.line{display:flex;align-items:baseline;justify-content:space-between}.line button{background:transparent;border:0;padding:0;color:#006848}.notice{background:#e3f4eb;padding:10px 16px;margin-bottom:15px;border-radius:10px}#tabset{margin-bottom:16px}.reader h2{margin-top:15px}textarea{line-height:1.8}#auth{display:flex;gap:5px}button:disabled{opacity:.55}body.busy{opacity:1;cursor:progress}
+@media(max-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.frame{grid-template-columns:1fr}.frame aside{display:none}}
+@media(max-width:630px){.head input{order:3;max-width:none;margin:3px 0 0}.head{padding:12px 0 6px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.poster b{font-size:14px}.poster i{font-size:7px}.txt strong{font-size:13px}.txt small{font-size:11px}.hero{min-height:235px;padding:20px}.hero>div{width:78%}.hero h1{font-size:22px}.hero p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}.hero:before{background:linear-gradient(90deg,#0b3934 15%,#0b3934ad 60%,#0b39340a)}.hero button{font-size:12px}.txt .tag{display:block;width:fit-content;margin:3px 0}.pal{grid-template-columns:repeat(4,1fr)}.line h2,h2{font-size:18px}.head .logo{font-size:15px}.head #auth button{font-size:12px}main{padding:14px 0}nav button{font-size:13px}#demo select{font-size:12px}}
+@media(max-width:370px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.line+.grid:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:981px){.line+.grid:has(>.card:nth-child(4):last-child) .card{flex-direction:row;gap:12px;align-items:center}.line+.grid:has(>.card:nth-child(4):last-child) .txt{width:50%}.line+.grid:has(>.card:nth-child(4):last-child) .poster{width:48%}.line+.grid:has(>.card:nth-child(4):last-child) .poster b{font-size:15px}.line+.grid:has(>.card:nth-child(4):last-child) .txt .tag{display:block;width:fit-content;margin:6px 0}}
+@media(max-width:630px){.line+.grid:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div id="demo">가상 자료 체험 · 실제 개인정보 입력 금지 · 새로고침 시 초기화　<select id="role" aria-label="시연 계정"><option value="guest">방문자</option><option value="reader">독자</option><option value="writer">작가</option><option value="admin">사서교사</option></select></div>
+<header><div><div class="row between head"><button class="logo" data-a="home"><b>W</b>나도 완산중 웹소설 작가</button><input id="search" type="search" placeholder="작품명 또는 필명 검색" aria-label="작품명 또는 필명 검색"><div id="auth"></div></div><nav></nav></div></header>
+<main>작품을 불러오고 있어요…</main><footer>완산중학교 도서관 · 링크를 가진 외부인도 작품을 읽을 수 있습니다.</footer>
+<div id="toast" role="status"></div><script>
+// KST business rules. Store implements get, put, all and faults.
+const DAY=86400000,WEEK=7*DAY,KST=9*3600000
+function dateK(t){return new Date(t+KST).toISOString().slice(0,10)}
+function cutoff(t){
+ const z=new Date(t+KST-20*3600000)
+ return Math.floor(+z/DAY)*DAY-z.getUTCDay()*DAY+11*3600000
+}
+function ok(test,msg='권한이 없거나 처리할 수 없는 요청입니다.'){
+ if(!test)throw new Error('안내: '+msg)
+}
+function field(v,n,blank=false){
+ ok(typeof v==='string'&&v.length<=n&&(blank||v.trim()),'빈칸이나 글자 수를 확인하세요.')
+ return v.trim()
+}
+function defaults(){
+ return {name:'완산중',notice:'',pause:false,terms:[],days:[1,4],limit:30,length:2000,rate:30,sub:2,like:1,idle:21,version:0}
+}
+function termAt(c,t){const d=dateK(t);return c.terms.find(x=>x.start<=d&&d<=x.end)}
+function activeDays(c,start,t){
+ let days=0
+ for(let i=start+DAY;i<=t;i+=DAY)if(termAt(c,i))days++
+ return days
+}
+function config(p){
+ const c=defaults()
+ c.name=field(p.name,16);c.notice=field(p.notice,240,true);c.pause=p.pause===true
+ for(const [k,max] of Object.entries({limit:30,length:2000,rate:100,sub:10,like:10,idle:100})){
+  ok(Number.isInteger(p[k])&&p[k]>0&&p[k]<=max,'운영 설정 숫자를 확인하세요.');c[k]=p[k]
+ }
+ ok(Array.isArray(p.days)&&p.days.length&&p.days.every(n=>Number.isInteger(n)&&n>=0&&n<=6))
+ c.days=p.days
+ let prev=''
+ for(const x of p.terms){
+  for(const s of [x.start,x.end])ok(/^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s,'날짜를 확인하세요.')
+  ok(x.start>prev&&x.end>=x.start,'학기 날짜를 순서대로 겹치지 않게 입력하세요.')
+  c.terms.push({start:x.start,end:x.end});prev=x.end
+ }
+ return c
+}
+function statusAt(b,t){return b.history.filter(x=>x.t<t).slice(-1)[0]||{}}
+function mark(b,t){b.history.push({t,visible:!!b.info&&!b.hidden&&!b.deleted,done:b.done||0})}
+function memberAt(m,t){return m&&m.periods.some(x=>x.from<t&&(!x.to||x.to>=t))}
+function current(m){return m&&m.periods.some(x=>!x.to)}
+function pickWeek(S,end,save=true){
+ const key=dateK(end),old=S.get('weeks',key)
+ const c=S.get('settings','main')||defaults()
+ const previous=(c.log||[]).filter(x=>x.t<end).slice(-1)[0]
+ if(!previous&&c.log?.length){
+  ok(c.log[0].version===1&&!old,'마감 당시 설정 이력이 없어 기존 결과를 유지합니다.')
+  return {skip:true,key}
+ }
+ const rules=previous||c
+ if(!termAt(rules,end)||rules.pause)return {skip:true,key}
+ const members=S.all('members'),books=S.all('books')
+ const ranked=books.filter(b=>{
+  const s=statusAt(b,end)
+  return s.visible&&(!s.done||s.done>=end-WEEK)&&memberAt(members.find(x=>x.id===b.owner),end)
+ }).map(b=>({id:b.id,score:0}))
+ const scores=new Map(ranked.map(r=>[r.id,r]))
+ for(const vote of S.all('votes')){
+  for(const [id,v] of Object.entries(vote.items)){
+   const r=scores.get(id);if(!r)continue
+   const w=v.weeks[key]
+   if(w?.like)r.score+=rules.like
+   if(w?.sub&&v.first>=end-WEEK&&v.first<end)r.score+=rules.sub
+  }
+ }
+ ok(!S.faults.length,'데이터 오류로 집계를 멈췄습니다. 관리자에게 문의하세요.')
+ ranked.sort((a,b)=>b.score-a.score)
+ const threshold=Math.max(1,ranked[Math.ceil(ranked.length*rules.rate/100)-1]?.score||0)
+ const ids=ranked.filter(r=>r.score>=threshold).map(r=>r.id).sort()
+ const result={id:key,end,ids}
+ if(old&&JSON.stringify(old.ids)===JSON.stringify(ids))return {...old,verified:true}
+ if(save)S.put('weeks',key,result)
+ return result
+}
+function dispatch(S,user,a,p,t){
+ const get=(table,key)=>S.get(table,key),put=(table,k,v)=>S.put(table,k,v)
+ const uid=user.id,admin=user.admin===true,member=uid&&get('members',uid)
+ const writer=!!current(member),role=admin?'admin':writer?'writer':uid?'reader':'guest'
+ const c=get('settings','main')||defaults(),term=termAt(c,t),open=!!term&&!c.pause
+ const today=dateK(t),next=dateK(cutoff(t)+WEEK),day=new Date(t+KST).getUTCDay()
+ const visible=b=>!!b?.info&&!b.hidden&&!b.deleted
+ const allowed=open&&c.days.includes(day)
+ const id=p.id||''
+ ok(typeof id==='string'&&/^[a-zA-Z0-9_-]{0,120}$/.test(id))
+ const book=id&&get('books',id)
+ const vote=()=>get('votes',uid)||{id:uid,items:{}}
+ const chapter=(b,i)=>get('texts',b.chapters[i])
+ const myBooks=()=>S.all('books').filter(b=>b.owner===uid)
+ const active=b=>!b.deleted&&!b.done
+ const version=x=>ok(p.rev===x.rev,'내용이 변경됐습니다. 원고를 복사한 후 다시 열어 주세요.')
+ if(a==='list'){
+  const reactions=uid?vote().items:{}
+  const last=S.all('weeks').filter(w=>w.end<=t).sort((x,y)=>y.end-x.end)[0]
+  const cards=S.all('books').filter(visible).map(b=>{
+   const v=reactions[b.id]
+   return {...b.info,id:b.id,date:b.date,count:b.chapters.length,done:!!b.done,own:uid===b.owner,
+    pick:!!b.pick,best:!!last?.ids.includes(b.id),sub:!!v?.sub,like:!!v?.weeks[next]?.like}
+  }).sort((x,y)=>y.date-x.date)
+  return {cards,role,pen:member?.pen||'',open,allowed,week:last?.id||'',name:c.name,notice:c.notice,length:c.length,days:c.days,rate:c.rate,sub:c.sub,like:c.like}
+ }
+ if(a==='read'){
+  ok(visible(book),'비공개 작품입니다.')
+  return book.chapters.map((k,i)=>({title:book.titles[i],ref:k}))
+ }
+ if(a==='chapter'){
+  ok(visible(book)&&Number.isInteger(p.i)&&book.chapters[p.i])
+  const x=chapter(book,p.i);ok(x,'회차를 불러오지 못했습니다.')
+  return {body:x.body,note:x.note,title:x.title,ref:x.id}
+ }
+ ok(uid,'로그인이 필요합니다.')
+ if(a==='vote'){
+  ok(open&&visible(book)&&book.owner!==uid&&['sub','like'].includes(p.key)&&typeof p.on==='boolean')
+  const r=vote(),v=r.items[id]||(r.items[id]={weeks:{}})
+  const w=v.weeks[next]||(v.weeks[next]={})
+  if(p.key==='sub'){if(p.on&&!v.first)v.first=t;v.sub=p.on;w.sub=p.on}
+  else w.like=p.on
+  // Keep this week and the previous weeks for delayed reconciliation.
+  for(const k of Object.keys(v.weeks))if(k<dateK(t-35*DAY))delete v.weeks[k]
+  put('votes',uid,r);return true
+ }
+ if(a==='report'){
+  ok(visible(book)&&Number.isInteger(p.i)&&book.chapters[p.i]&&book.chapters[p.i]===p.ref,'현재 회차를 다시 열어 주세요.')
+  const key=uid+'_'+p.ref
+  ok(!get('reports',key),'이미 신고한 버전입니다.')
+  put('reports',key,{id:key,book:id,i:p.i,ref:p.ref,snapshot:chapter(book,p.i),name:book.info.name,reason:field(p.reason,150),time:t});return true
+ }
+ if(a==='desk'||a==='save'){
+  ok(writer)
+  const mine=myBooks(),b=mine.find(active)
+  ok(!S.faults.length,'자료 오류를 먼저 확인하세요.')
+  const termKey=term?.start
+  const used=mine.some(x=>x.terms.includes(termKey))
+  const todayUsed=mine.some(x=>x.sent===today)
+  if(a==='desk'){
+   const x=b||null
+   return {book:x,rev:x?.rev||0,canStart:!!b||(!used&&open),todayUsed,canSend:open&&(b?.work?.returned||allowed&&!todayUsed)}
+  }
+  ok((b||(!used&&open))&&!b?.hidden,'새 작품은 운영 학기에 한 편만 시작할 수 있어요.')
+  const item=b||{id:S.random(),owner:uid,rev:0,chapters:[],titles:[],history:[],terms:[termKey],created:t}
+  ok(id===(b?.id||''),'작품을 다시 열어 주세요.');version(item)
+  const old=item.work
+  ok(old?.state!=='pending'&&Number.isInteger(p.i)&&p.i>=0&&p.i<=item.chapters.length&&(!old||old.i===p.i))
+  const submit=p.submit===true
+  if(submit){
+   ok(open,'방학 또는 운영 중지 기간입니다.')
+   ok(old?.returned||allowed&&!todayUsed,'지정된 요일에 하루 한 번 제출할 수 있어요.')
+   if(!old?.returned)item.sent=today
+   if(!item.terms.includes(termKey))item.terms.push(termKey)
+  }
+  const work={state:submit?'pending':'draft',i:p.i,returned:!!old?.returned,feedback:old?.feedback||'',time:t,
+   info:{name:field(p.name,40,!submit),intro:field(p.intro,220,!submit),pen:member.pen,color:Number.isInteger(p.color)&&p.color>=0&&p.color<12?p.color:0},
+   title:field(p.title,50,!submit),body:field(p.body,c.length,!submit),note:field(p.note,120,true),finish:p.finish===true&&p.i===item.chapters.length}
+  item.work=work;item.rev++
+  put('books',item.id,item)
+  return {id:item.id,rev:item.rev}
+ }
+ ok(admin)
+ if(a==='manage'){
+  const members=S.all('members'),books=S.all('books'),reports=S.all('reports').filter(r=>!r.done)
+  const legacy=new Set(reports.filter(r=>!r.snapshot).map(r=>r.ref))
+  const texts=new Map(legacy.size?S.all('texts').filter(x=>legacy.has(x.id)).map(x=>[x.id,x]):[])
+  for(const m of members)if(current(m)&&!books.some(b=>b.owner===m.id&&!b.deleted))m.idle=activeDays(c,m.periods[m.periods.length-1].from,t)>=c.idle
+  return {members,books:books.map(b=>{
+   const m=members.find(x=>x.id===b.owner)
+   return {...b,work:b.work?.state==='pending'?b.work:null,enabled:!!current(m),pen:m?.pen,
+    idle:!!current(m)&&active(b)&&activeDays(c,b.last||b.created,t)>=c.idle}
+  }),reports:reports.map(r=>({...r,text:r.snapshot||texts.get(r.ref)})),settings:{...c,log:[]},faults:S.faults,
+   last:S.all('weeks').sort((x,y)=>y.end-x.end)[0]||null,cut:dateK(cutoff(t))}
+ }
+ if(a==='settings'){
+  ok(p.version===c.version,'다시 열어 주세요.')
+  const cfg=config(p);ok(cfg.limit>=S.all('members').filter(current).length,'현재 작가보다 정원을 작게 설정할 수 없습니다.')
+  cfg.version=c.version+1
+  // The latest entry before each distinct Sunday cutoff is sufficient.
+  const snapshots=new Map()
+  for(const x of [...(c.log||[]),{...cfg,t}]){
+   const {terms,pause,sub,like,rate,version}=x
+   snapshots.set(cutoff(x.t),{terms,pause,sub,like,rate,version,t:x.t})
+  }
+  cfg.log=Array.from(snapshots.values()).slice(-8)
+  put('settings','main',cfg);return true
+ }
+ if(a==='member'){
+  const mail=field(p.email,100).toLowerCase()
+  ok(/^[^@\s]+@gmail\.com$/.test(mail),'개인 Gmail 주소를 입력하세요.')
+  const key=S.account(mail),m=get('members',key)||{id:key,email:mail,periods:[],rev:0}
+  version(m)
+  if(p.on===true){
+   const pen=field(p.pen,16),others=S.all('members').filter(x=>current(x)&&x.id!==key)
+   ok(!S.faults.length,'작가 자료에 오류가 있습니다.')
+   ok(others.length<c.limit&&!others.some(x=>x.pen===pen),'정원 또는 필명 중복을 확인하세요.')
+   if(!current(m))m.periods.push({from:t})
+   m.pen=pen
+  }else{
+   ok(current(m));m.periods[m.periods.length-1].to=t
+  }
+  m.rev++;put('members',key,m);return true
+ }
+ if(a==='retry')return pickWeek(S,cutoff(t))
+ if(a==='resolve'){
+  const r=get('reports',id);ok(r);r.done=true;put('reports',id,r);return true
+ }
+ ok(book);version(book)
+ if(a==='approve'||a==='return'){
+  const w=book.work,m=get('members',book.owner)
+  ok(w?.state==='pending'&&current(m)&&!book.hidden&&!book.deleted&&open,'활동 중인 작가의 공개 가능한 원고만 처리할 수 있습니다.')
+  if(a==='return'){w.state='returned';w.returned=true;w.feedback=field(p.feedback,200)}
+  else{
+   ok(p.checked===true,'표현·개인정보·저작권을 검토하세요.')
+   const key=book.id+'_v'+book.rev
+   const prior=get('texts',key),prev=book.chapters[w.i]||''
+   if(prior)ok(prior.title===w.title&&prior.body===w.body&&prior.note===w.note&&prior.previous===prev,'저장된 원고와 내용이 다릅니다. 관리자 확인이 필요합니다.')
+   else put('texts',key,{id:key,title:w.title,body:w.body,note:w.note,time:t,previous:prev})
+   if(w.i===book.chapters.length)book.last=t
+   book.chapters[w.i]=key;book.titles[w.i]=w.title;book.info=w.info;book.date=t
+   if(!book.terms.includes(term.start))book.terms.push(term.start)
+   if(w.finish)book.done=t
+   delete book.work
+  }
+ }else if(['pick','hidden','deleted'].includes(a)){
+  ok(typeof p.on==='boolean')
+  if(a==='deleted'&&!p.on){
+   ok(!S.all('books').some(x=>x.owner===book.owner&&x.id!==id&&active(x)),'다른 작품을 연재 중입니다.')
+   book.hidden=true
+  }
+  book[a]=p.on
+ }else ok(false)
+ book.rev++;mark(book,t);put('books',id,book);return true
+}
+
+const db=[
+ ['도서관 4층의 금지된 서가','밤잉크','비 오는 금요일, 3층에서 끝나야 할 비상계단에 처음 보는 표지판이 나타났다.','🕯️','4층으로 이어진 비상계단','야간 독서 모임이 끝나고 우산을 챙기려던 찰나, 3층 대출대 뒤쪽 비상계단 불이 깜빡였다.\n\n우리 학교 도서관은 원래 3층이 꼭대기다. 그런데 반쯤 열린 방화문 틈으로 낡은 나무 냄새가 흘러나왔다.\n\n[4F · 대출 불가 서고]\n\n문틈 너머로 누군가 책장을 넘기는 사각거림이 들렸다. 한 계단씩 올라가자 열람실 책상 위에 내 이름이 적힌 반납 영수증이 놓여 있었다.'],
+ ['검은 달빛 아래 검객','청풍명월','낡은 목검에서 깨어난 검령이 제자를 찾는다.','🌙','흑단 목검','“백 년 만이로구나. 이번 제자는 영재일까, 아니면 겁쟁이일까?”'],
+ ['기억을 파는 방과 후 카페','라떼한잔','잊고 싶은 기억 하나를 내면 원하는 내일을 마실 수 있다.','🌿','오늘의 스페셜','바리스타는 조용히 물었다. “정말 지워도 괜찮은 기억인가요?”'],
+ ['버려진 지하철 0호선','메트로X','2089년, 지도에서 지워진 막차에 올랐다.','🪐','마지막 역','[탑승 승인. 목적지: 해가 뜨는 마지막 역.]'],
+ ['졸업앨범에서 사라진 한 페이지','셔터스피드','사진 속 스물여덟 명이 모두 사라졌다.','🗝️','빈 액자','남아 있는 건 벤치 위 졸업장과 누군가의 긴 그림자뿐이었다.'],
+ ['구름 위 302호의 전학생','유리우산','비 오는 날에만 열리는 옥상 벤치의 비밀.','🌊','소나기','“세 시 정각에 쏟아질 거야.” 정말 2시 59분에 운동장이 어두워졌다.'],
+ ['달이 두 번 뜨는 교정','은월야','운동장에 두 개의 그림자가 겹친 날, 편지가 도착했다.','🌙','사물함','문틈에 반쯤 접힌 편지 한 장이 끼워져 있었다.'],
+ ['옥상 밴드, 마지막 앙코르','디스토션','해체 위기의 밴드부가 마지막 무대에 선다.','🌿','첫 코드','드럼 스틱이 네 번 부딪히자 손가락이 약속처럼 움직였다.']
+].map(([name,pen,intro,icon,title,body],i)=>({kind:'book',id:'b'+i,owner:'sample'+i,info:{name,pen,intro,icon,color:i%6},date:100-i,pick:i===0,chapters:[{title,body,note:''}]}))
+db[0].chapters.push({title:'반납 예정일',body:'영수증 하단에 찍힌 날짜는 10년 전 오늘이었다.\n\n“그 책, 아직 안 읽었어?”',note:'다음 화에서 만나요.'})
+const tables={},S={faults:[],account:m=>m.replace('@gmail.com',''),random:()=>crypto.randomUUID(),
+ get:(n,k)=>structuredClone(tables[n]?.[k]),put:(n,k,v)=>{(tables[n]??={})[k]=structuredClone({...v,id:k})},
+ all:n=>structuredClone(Object.values(tables[n]||{}))}
+let clock=Date.parse('2027-03-15T10:00:00+09:00')
+const configDemo={...defaults(),terms:[{start:'2027-03-02',end:'2027-07-20'},{start:'2027-08-23',end:'2027-12-24'}]}
+S.put('settings','main',configDemo)
+for(const [name,pen,intro,title,body] of [
+ ['숲의 우체국','이끼','숲으로 보낸 편지는 열 해 뒤에 도착한다.','낯선 소인','어릴 적 내 글씨였다. 편지의 맨 끝엔 오늘 날짜가 적혀 있었다.'],
+ ['북쪽으로 가는 돛','파랑','배 한 척으로 겨울 바다에 나선 두 친구.','바람의 방향','섬이 사라진 날, 우리는 그 섬에서 온 엽서를 받았다.'],
+ ['우산 아래의 비밀','연보라','비가 내릴 때마다 우산 안에서 낯선 목소리가 들린다.','빗소리','손잡이에 걸린 작은 쪽지에는 이름 대신 지도가 그려져 있었다.'],
+ ['철새를 따라간 여름','산들','낡은 쌍안경을 들고 떠나는 탐조 여행.','열두 번째 새','열한 마리의 새가 돌아갔다. 남은 한 마리는 나를 기다리는 듯했다.']
+]){
+ const i=db.length
+ db.push({id:'b'+i,owner:'sample'+i,info:{name,pen,intro,color:i},chapters:[{title,body,note:''}]})
+}
+for(const [i,b] of db.entries()){
+ const owner=b.owner
+ S.put('members',owner,{pen:b.info.pen,email:owner+'@gmail.com',rev:1,periods:[{from:clock-12*DAY}]})
+ b.rev=1;b.last=b.created=b.date=clock-(i+2)*DAY;b.terms=['2027-03-02'];b.history=[];b.pick=i===0||i===4
+ b.titles=b.chapters.map(c=>c.title)
+ b.chapters=b.chapters.map(c=>{const k=S.random();S.put('texts',k,c);return k})
+ mark(b,b.date);S.put('books',b.id,b)
+}
+S.put('members','writer',{email:'writer@gmail.com',pen:'초록별',periods:[{from:clock-DAY}],rev:1})
+S.put('weeks','2027-03-14',{ids:['b0','b1','b2','b3'],end:cutoff(clock)})
+function demoUser(){const r=$('#role').value;return r==='guest'?{}:{id:r,admin:r==='admin'}}
+async function apiCall(a,p={}){return dispatch(S,demoUser(),a,p,clock++)}
+async function boot(){
+ $('#role').onchange=async e=>{
+ const next=e.target.value;e.target.value=e.target.dataset.prev||'guest'
+ await busy(async()=>{if(saving)await saving;if(dirty)await persist(false)
+ e.target.value=e.target.dataset.prev=next;await page('home')})
+ }
+ await page('home')
+}
+const palette=[
+ ['141939','7866a9','ffbb72'],['310f29','ce5346','ffc17f'],['123c3b','2f9685','e8df95'],['140e41','6156bd','ff95aa'],['511f24','dd763d','ffe7a2'],['124276','4dadd4','ffe4bf'],
+ ['102b51','386c9e','f0ce9a'],['2f1739','a33767','ffb977'],['162947','58847a','e4edb0'],['17162e','586379','f0bd63'],['322150','a55ba3','ffd5b0'],['273742','979974','ffedab']]
+let series=0
+function art(k,wide=false){
+ const [ink,sky,light]=palette[k],n='ink'+(++series),times=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('')
+ const star=times(68,i=>`<circle cx="${i*53%201}" cy="${i*i*43%186}" r="${i%4===0?.95:.42}" fill="white" opacity=".7"/>`)
+ const towers=times(12,i=>`<g transform="translate(${i*18} ${139+i*29%49})"><rect width="19" height="155"/>${times(14,j=>j%5?`<rect x="${3+j%3*5}" y="${6+Math.floor(j/3)*7}" width="2" height="3" fill="#${light}" opacity=".${(j+i)%9}"/>`:'')}</g>`)
+ const moon=`<circle cx="${k%2?86:128}" cy="${k%3?92:84}" r="${k%2?49:29}" fill="#${light}"/>`
+ const tree=times(14,i=>`<path transform="translate(${16*i},${170-i*51%58}) scale(${.5+i%5*.13})" d="M0 0l-10 33h5l-12 26h9l-14 36H22L8 59h8L5 33h5Z"/>`)
+ const person='<circle cx="98" cy="157" r="5"/><path d="M93 162l-6 26h7l-1 17h4l2-16 3 16h4l-2-17h7l-8-26Z"/>'
+ const waves=times(14,i=>`<path d="M0 ${160+i*6}q32 -10 66 0t66 0t72 0" stroke="#${light}" opacity=".32" fill="none"/>`)
+ const scenes=[
+ `<path d="M0 0H200V290H0Z M40 210H160V106A60 60 0 0 0 40 106Z" fill-rule="evenodd"/><path d="M100 46V211M40 110H160" stroke="#${ink}" stroke-width="3"/>${times(2,j=>times(13,i=>`<rect x="${j?168:0}" y="${42+i*12}" width="32" height="10" fill="#${sky}" opacity=".3"/>`))}${person}`,
+ `<path d="M0 143L63 92 138 160 201 120V290H0Z" opacity=".6"/><path d="M0 204L120 145 200 196V290H0Z"/><g transform="translate(13 -46)">${person}<path d="M100 172l40 -26 -34 29z"/></g>`,
+ `<path d="M0 114H200V290H0Z"/><rect x="26" y="124" width="148" height="74" fill="#${light}"/><path d="M55 124V198M146 124V198M26 143H174" stroke="#${ink}" stroke-width="4"/><path d="M10 119l14-32h152l16 32z" fill="#${sky}"/><path d="M82 163h30q0 28-30 17Z"/><circle cx="112" cy="171" r="7" fill="none" stroke="#${ink}" stroke-width="4"/><path d="M95 160q-10-8 0-13t0-14" fill="none" stroke="white" stroke-width="2"/>`,
+ `<ellipse cx="86" cy="92" rx="92" ry="13" fill="none" stroke="#${light}" stroke-width="4" transform="rotate(-25 86 92)"/>${towers}`,
+ `<circle cx="100" cy="100" r="47"/><path d="M90 117H110L130 220H70Z"/><circle cx="100" cy="100" r="19" fill="#${light}"/><path d="M95 110H105L113 148H87Z" fill="#${light}"/>${tree}`,
+ `<path d="M0 158H200V290H0Z"/>${waves}<path d="M42 160L60 80H78L88 160Z"/><path d="M67 83L183 42V112Z" fill="#${light}" opacity=".47"/><rect x="59" y="75" width="20" height="12" fill="#${light}"/><path d="M54 75L69 61 84 75Z"/>`,
+ `<circle cx="54" cy="110" r="18" fill="#${light}"/>${towers}<path d="M0 190H200V290H0Z"/>${person}`,
+ `<path d="M0 209L200 176V290H0Z"/>${times(6,i=>`<path d="M${15+i*35} 0v${60+i*43%65}" stroke="#${light}"/><circle cx="${15+i*35}" cy="${60+i*43%65}" r="4" fill="#${light}"/>`)}${person}<g transform="translate(25 -9)">${person}</g>`,
+ `${tree}<path d="M0 195Q80 156 200 195V290H0Z"/><g transform="translate(2 -32)">${person}</g>`,
+ `<path d="M0 192H200V290H0Z"/>${waves}<path d="M100 80L55 164H100Z M107 96L141 164H107Z" fill="white"/><path d="M43 168H150L128 183H61Z"/>`,
+ `${towers}<path d="M50 120Q100 44 150 120Z"/><path d="M100 113V173" stroke="#${ink}" stroke-width="3"/>${person}`,
+ `<path d="M0 204L58 132 100 173 150 114 200 178V290H0Z"/>${times(7,i=>`<path d="M${30+i*21} ${65+i*23%37}q7 -6 14 0q6 -7 12 -3q-7 -1 -12 7z"/>`)}`]
+ return `<svg aria-hidden="true" viewBox="0 0 200 285" preserveAspectRatio="${wide?'xMidYMid slice':'xMidYMid meet'}"><defs><linearGradient id="${n}" x2="0" y2="1"><stop stop-color="#${ink}"/><stop offset=".54" stop-color="#${sky}"/><stop offset=".85" stop-color="#${light}"/></linearGradient></defs><rect width="200" height="285" fill="url(#${n})"/>${star}${moon}<g fill="#${ink}">${scenes[k]}</g></svg>`
+}
+const $=q=>document.querySelector(q),root=$('main')
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const btn=(a,t,v='',cl='')=>`<button type="button" class="${cl}" data-a="${a}" data-v="${esc(v)}">${esc(t)}</button>`
+let data,view='home',id,chapters=[],idx=0,size=18,dirty=false,working=false,saveTimer,saving,toastTimer,slide,heroIndex=0,tab='pending',management,edition=0
+const names=['일','월','화','수','목','금','토']
+function say(s){clearTimeout(toastTimer);$('#toast').textContent=s;toastTimer=setTimeout(()=>$('#toast').textContent='',4000)}
+function grid(list){
+ return list.length?`<div class="grid">${list.map(b=>`<button class="card" data-a="open" data-v="${esc(b.id)}"><span class="poster">${art(b.color)}<span class="spine"></span><i>WANSAN</i><b>${esc(b.name)}</b></span><span class="txt"><strong>${esc(b.name)}</strong><small>${esc(b.pen)} · ${b.count}화${b.done?' 완결':''}</small>${b.pick?'<span class="tag pick">사서 PICK</span>':b.best?'<span class="tag">BEST</span>':''}</span></button>`).join('')}</div>`:'<section>아직 작품이 없어요.</section>'
+}
+function shuffle(xs){const out=xs.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+async function refresh(){
+ data=await apiCall('list')
+ const tabs={home:'홈',all:'챌린지리그',best:'베스트리그'}
+ if(data.role!=='guest')tabs.shelf='나의 서재'
+ if(data.role==='writer')tabs.desk='작가의 방'
+ if(data.role==='admin')tabs.manage='관리자'
+ $('nav').innerHTML=Object.entries(tabs).map(([k,t])=>btn(k,t,'',view===k?'here':'')).join('')
+ $('#auth').innerHTML=$('#demo')?'<small>시연용</small>':data.role==='guest'?btn('login','Google 로그인'):btn('logout','로그아웃')
+ $('.logo').innerHTML='<b>W</b>나도 <em>'+esc(data.name)+' 웹소설</em> 작가'
+ document.title='나도 '+data.name+' 웹소설 작가'
+ $('footer').innerHTML=esc(data.name)+'학교 도서관 · 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')
+}
+function banner(){
+ const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
+ const hero=$('#hero');if(!hero)return
+ if(!list.length){hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><p>첫 회가 승인되면 이곳에서 만날 수 있어요.</p></div>';return}
+ heroIndex=(heroIndex+list.length)%list.length
+ const b=list[heroIndex]
+ hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(b.intro.slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div>${art(b.color,true)}`
+}
+async function page(v){
+ clearInterval(slide);view=v;await refresh()
+ const all=data.cards,best=all.filter(b=>b.best),days=data.days.map(d=>names[d]).join('·')
+ const heading='<h2>이주의 베스트리그 선정작</h2>'
+ if(v!=='search')$('#search').value=''
+ const notice=[data.notice,!data.open?'현재 연재 접수 및 독자 평가가 쉬고 있습니다.':''].filter(Boolean).map(t=>'<div class="notice">'+esc(t)+'</div>').join('')
+ if(v==='home'){
+ root.innerHTML=notice+`<div class="frame"><section class="hero" id="hero"></section><aside><span class="tag">도서관 안내</span><h3 style="margin-top:10px">우리 학교 웹소설</h3><p>작품은 누구나 읽을 수 있어요. 로그인하고 마음에 드는 이야기를 구독해 보세요.</p><p><strong>${days}요일</strong>　새 원고 접수<br><strong>일요일 20시</strong>　평가 마감</p>${btn('all','전체 작품 둘러보기 →','','on')}</aside></div>`+
+ '<div class="line">'+heading+btn('best','전체 보기 ›')+'</div>'+(best.length?grid(best.slice(0,6)):'<section>일요일 오후 8시 평가 마감 후 선정작을 소개합니다.</section>')+
+ '<div class="line"><h2>최신 연재작</h2>'+btn('all','챌린지리그 ›')+'</div>'+grid(all.slice(0,6))
+ banner();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slide=setInterval(()=>{if($('#hero')&&!$('#hero').matches(':hover,:focus-within')){heroIndex++;banner()}},7500)
+ }else if(v==='best')root.innerHTML=heading+`<p>${esc(data.week)} · 주간 신규 구독 × ${data.sub} + 좋아요 × ${data.like} · 상위 ${data.rate}% (동점 포함)</p>`+grid(best)
+ else if(v==='all')root.innerHTML='<h2>챌린지리그 · 전체 작품</h2>'+grid(shuffle(all))
+ else if(v==='search'){const query=$('#search').value.trim().toLowerCase();root.innerHTML='<h2>검색 결과</h2>'+grid(all.filter(b=>(b.name+' '+b.pen).toLowerCase().includes(query)))}
+ else if(v==='shelf')root.innerHTML='<h2>나의 서재 · 구독 작품</h2>'+grid(all.filter(b=>b.sub))
+ else if(v==='desk')await desk()
+ else if(v==='manage')await manage()
+ else if(v==='privacy')root.innerHTML='<section class="reader"><h2>개인정보·이용 안내</h2><p>필명, 작품 소개, 원고, 작가의 말은 인터넷에서 누구나 볼 수 있습니다. 실명과 연락처는 쓰지 마세요. 창작물의 권리는 작가에게 있습니다.</p><p>개인 Gmail 인증으로 이용자를 구분합니다. 인증 이메일은 로그인 세션에 사용하며 작가 이메일과 필명은 권한 관리를 위해 보관합니다. 구독·좋아요와 신고에는 계정에서 만든 식별값을 사용합니다.</p><p>학교 담당자에게 게시 중단과 정보 삭제를 요청할 수 있습니다. 백업은 30일간 유지하는 설정입니다.</p><p>'+esc(window.WANSAN?.policy||'시연용입니다. 실제 학생 정보는 입력하지 마세요.')+'</p>'+btn('home','홈으로')+'</section>'
+}
+async function detail(read=false){
+ clearInterval(slide)
+ const b=data.cards.find(x=>x.id===id)
+ if(!b){root.textContent='공개가 중단된 작품입니다.';return}
+ const c=read?await apiCall('chapter',{id,i:idx}):null
+ if(read)chapters[idx].ref=c.ref
+ const actions=data.role==='guest'?'<small>로그인하면 구독·좋아요와 신고가 가능해요.</small>':b.own||!data.open?'':btn('sub',b.sub?'구독 중':'구독하기','',b.sub?'on':'')+btn('like',b.like?'♥ 좋아요':'♡ 좋아요','',b.like?'on':'')
+ root.innerHTML=`<section class="reader">${btn(read?'detail':view,read?'← 회차 목록':'← 돌아가기')}<h2>${esc(b.name)}</h2><small>${esc(b.pen)} · 총 ${chapters.length}화 ${b.done?'완결':''}</small>
+ ${read?`<div class="row regular"><select aria-label="회차 이동" id="jump">${chapters.map((x,i)=>'<option '+(i===idx?'selected':'')+' value="'+i+'">'+(i+1)+'화</option>').join('')}</select>${btn('font','가−',-1)}${btn('font','가+',1)}</div><h2>${idx+1}화. ${esc(c.title)}</h2><div class="prose" style="font-size:${size}px">${esc(c.body)}</div>${c.note?'<p>작가의 말 · '+esc(c.note)+'</p>':''}<div class="row">${idx?btn('ep','이전화',idx-1):''}${idx+1<chapters.length?btn('ep','다음화',idx+1,'on'):''}${data.role!=='guest'?btn('report','이 회차 신고'):''}</div>`:
+ `<p class="regular">${esc(b.intro)}</p><div class="row">${actions}</div><h2>회차 목록</h2>${chapters.map((c,i)=>btn('ep',(i+1)+'화  '+c.title,i,'ep')).join('')}`}</section>`
+}
+const fieldUI=(key,label,val,len,rows)=>`<label>${label}${rows?`<textarea name="${key}" maxlength="${len}" rows="${rows}">${esc(val)}</textarea>`:`<input name="${key}" maxlength="${len}" value="${esc(val)}">`}</label>`
+async function desk(i){
+ const r=await apiCall('desk'),b=r.book,w=b?.work
+ root.innerHTML='<h2>'+esc(data.pen)+'의 작가의 방</h2>'
+ if(!r.canStart||b?.hidden||w?.state==='pending'){
+ root.innerHTML+='<section>'+(b?.hidden?'숨김 처리된 작품입니다.':w?.state==='pending'?'승인 대기 중 · 사서교사가 원고를 검토합니다.':'이번 학기에는 새 작품을 시작할 수 없습니다.')+'</section>';return}
+ const n=w?.i??i??b?.chapters.length??0,info=w?.info||b?.info||{}
+ const c=w||(b?.chapters[n]?await apiCall('chapter',{id:b.id,i:n}):{})
+ root.innerHTML+=`<section class="formwidth">${!w&&b?'<div class="row">'+b.chapters.map((_,j)=>btn('edit',j+1+'화 수정',j)).join('')+btn('edit','새 회차',b.chapters.length)+'</div>':''}
+ <h2>${n+1}화 집필</h2><p class="warn">${esc(w?.feedback)}</p>
+ <form id="work" data-i="${n}" data-id="${esc(b?.id)}" data-rev="${r.rev}">${fieldUI('name','작품명',info.name,40)}${fieldUI('intro','작품 소개',info.intro,220,2)}
+ <details><summary>표지 선택 · 12종</summary><div class="pal">${palette.map((_,j)=>`<button type="button" aria-label="${j+1}번 표지" class="${j===(info.color||0)?'chosen':''}" data-a="color" data-v="${j}">${art(j)}</button>`).join('')}</div></details>
+ <input type="hidden" name="color" value="${info.color||0}">
+ ${fieldUI('title','회차 제목',c.title,50)}${fieldUI('body','본문 (최대 '+data.length+'자)',c.body,data.length,13)}${fieldUI('note','작가의 말 (선택)',c.note,120)}
+ ${n===(b?.chapters.length||0)?'<label><input type="checkbox" name="finish" '+(w?.finish?'checked':'')+'> 이번 회차로 완결 신청</label>':''}
+ <p class="muted">승인 후 외부인도 읽을 수 있어요. 실명과 연락처는 쓰지 마세요. 직접 쓴 글만 제출하세요.</p>
+ <p id="saved" aria-live="polite">${w?'저장된 원고를 불러왔습니다.':''}</p>${btn('draft','임시저장')} ${r.canSend?btn('submit','승인 요청','','on'):'<small>'+(r.todayUsed?'오늘은 이미 제출했어요.':'지정된 연재일에 제출할 수 있어요.')+'</small>'}</form></section>`
+}
+function changed(){
+ dirty=true;edition++;clearTimeout(saveTimer)
+ $('#saved').textContent='저장 대기 중'
+ saveTimer=setTimeout(()=>persist(false).catch(e=>say(e.message)),4000)
+}
+async function persist(submit){
+ clearTimeout(saveTimer)
+ if(saving)await saving
+ const f=$('#work');if(!f)return
+ const rev=edition,p=Object.fromEntries(new FormData(f))
+ if(submit)f.inert=true
+ $('#saved').textContent='저장 중…'
+ saving=apiCall('save',{...p,id:f.dataset.id,rev:+f.dataset.rev,color:+p.color,i:+f.dataset.i,submit,finish:!!p.finish})
+ try{
+  const out=await saving;if(!f.isConnected)return;f.dataset.rev=out.rev;f.dataset.id=out.id
+  if(rev===edition){dirty=false;$('#saved').textContent='저장 완료 · '+new Date().toLocaleTimeString('ko-KR')}
+ }catch(e){if(!f.isConnected)return;$('#saved').textContent='저장 실패 · '+e.message;throw e}
+ finally{saving=null;f.inert=false}
+}
+async function manage(){
+ const m=management=await apiCall('manage'),c=m.settings
+ const queue=m.books.filter(b=>b.work&&b.enabled&&!b.deleted&&!b.hidden),members=m.members.filter(x=>x.periods.some(y=>!y.to))
+ const tabs={pending:'승인 대기 '+queue.length,members:'작가 관리 '+members.length+'/'+c.limit,books:'작품 관리',reports:'신고 '+m.reports.length,settings:'운영 설정'}
+ let out='<h2>사서교사 관리</h2><div class="row" id="tabset">'+Object.entries(tabs).map(([k,label])=>btn('tab',label,k,tab===k?'on':'')).join('')+'</div>'
+ if(m.faults.length)out+='<section class="warn">자료 오류 · '+esc(m.faults.join(', '))+'</section>'
+ if(tab==='pending')out+=queue.map(b=>{
+ const w=b.work
+ return `<section><strong>${esc(w.info.name)} · ${esc(w.info.pen)}</strong><p>${esc(w.info.intro)}</p>${w.i+1}화 ${esc(w.title)} ${w.finish?' · 완결 요청':''}<div class="prose">${esc(w.body)}</div><p>${esc(w.note)}</p><label><input type="checkbox">표현·개인정보·저작권 검토 완료</label><div class="row">${btn('approve','승인',b.id,'on')}${btn('return','수정 요청',b.id)}</div></section>`
+ }).join('')||'<section>대기 원고가 없습니다.</section>'
+ if(tab==='members')out+='<section><form id="add">'+fieldUI('email','개인 Gmail 주소','',100)+fieldUI('pen','필명','',16)+btn('register','작가 등록','','on')+'</form></section>'+members.map(x=>`<section class="row"><strong>${esc(x.pen)}</strong> ${esc(x.email)} ${x.idle||m.books.some(b=>b.owner===x.id&&b.idle)?'<span class="warn">미연재 · 참여 의사 확인</span>':''}${btn('rename','필명 수정',x.id)}${btn('revoke','해제',x.id)}</section>`).join('')
+ if(tab==='books')out+=m.books.filter(b=>b.info||b.deleted).map(b=>`<section class="row"><strong>${esc(b.info?.name||'비공개')}</strong> ${esc(b.info?.pen)} · ${b.deleted?'삭제됨':b.hidden?'숨김':b.done?'완결':'공개'} ${b.enabled?'':'· 권한 해제'} ${b.deleted?btn('deleted','복원',b.id):btn('pick',b.pick?'PICK 해제':'사서 PICK',b.id)+btn('hidden',b.hidden?'공개':'숨김',b.id)+btn('deleted','삭제',b.id,'warn')}</section>`).join('')||'<section>관리할 작품이 없습니다.</section>'
+ if(tab==='reports')out+=m.reports.map(r=>`<section>${esc(r.name)} · ${r.i+1}화 / ${esc(r.reason)}<details><summary>신고 당시 원문</summary><div class="prose">${esc(r.text?.body)}</div>${esc(r.text?.note)}</details>${btn('resolve','처리 완료',r.id)}</section>`).join('')||'<section>신고가 없습니다.</section>'
+ if(tab==='settings'){
+ const terms=c.terms.concat([{start:'',end:''},{start:'',end:''}])
+ out+=`<section><form id="settings">${fieldUI('name','학교명 (예: 완산중)',c.name,16)}${fieldUI('notice','공지사항',c.notice,240,2)}
+ <label><input type="checkbox" name="pause" ${c.pause?'checked':''}> 접수·평가 일시 중지</label>
+ <h2>학기별 운영 기간</h2><p>등록한 기간 외에는 자동으로 쉽니다. 지난 학기는 유지하고 다음 기간을 추가하세요.</p>
+ ${terms.map((x,i)=>`<div class="row cycle"><label>시작일<input aria-label="시작일 ${i+1}" type="date" value="${esc(x.start)}"></label><label>종료일<input aria-label="종료일 ${i+1}" type="date" value="${esc(x.end)}"></label></div>`).join('')}
+ <details><summary>세부 운영 기준</summary>${names.map((n,i)=>'<label><input type="checkbox" name="day" value="'+i+'" '+(c.days.includes(i)?'checked':'')+'>'+n+' </label>').join('')}
+ ${Object.entries({limit:'정원 (최대 30)',length:'본문 글자 수 (최대 2000)',rate:'선정 비율 (%)',sub:'구독 점수',like:'좋아요 점수',idle:'미연재 확인 일수'}).map(([k,v])=>fieldUI(k,v,c[k],4)).join('')}</details>
+ ${btn('settings','설정 저장','','on')}</form></section><section>최근 선정 기준일 · ${esc(m.last?.id||'없음')}　${btn('retry','지난 마감 재검증')}</section>`
+ }
+ root.innerHTML=out
+}
+async function act(el){
+ const a=el.dataset.a,v=el.dataset.v
+ if(a==='color'){$('.chosen')?.classList.remove('chosen');el.classList.add('chosen');$('#work [name=color]').value=v;changed();return}
+ if(a==='logout'){
+  if((dirty||saving)&&!confirm('저장되지 않은 글이 있습니다. 취소하면 원고를 복사하거나 저장할 수 있습니다. 저장 완료를 기다리지 않고 로그아웃할까요?'))return
+  clearTimeout(saveTimer);clearInterval(slide);dirty=false;edition++
+  const revoke=apiCall('logout').then(()=>true,()=>false)
+  sid='';sessionStorage.removeItem('ws2sid');sessionStorage.removeItem('ws2auth')
+  management=null;chapters=[];id=null;data=null;tab='pending';saving=null
+  root.textContent='이 기기에서 로그아웃했습니다.';$('nav').innerHTML='';$('#auth').innerHTML=btn('login','Google 로그인');$('#search').value=''
+  const revoked=await revoke
+  if(!revoked)say('이 기기에서는 로그아웃했지만 서버 세션 종료는 확인하지 못했습니다.')
+  await page('home');return
+ }
+ if(!['draft','submit'].includes(a)&&(saving||dirty)){if(saving)await saving;if(dirty)await persist(false)}
+ if(a==='login'){if(!cfg.policy)throw Error('학교 이용 안내 및 개인정보 처리방침을 먼저 설정하세요.');if(confirm(cfg.policy+'\n\n개인 Gmail로 로그인할까요?'))await login();return}
+ if(a==='slide'){heroIndex+=+v;banner();return}
+ else if(a==='open'){id=v;chapters=await apiCall('read',{id});idx=0;await detail()}
+ else if(a==='detail')await detail()
+ else if(a==='ep'){idx=+v;await detail(true)}
+ else if(a==='font'){size=Math.max(14,Math.min(26,size+(+v)));$('.prose').style.fontSize=size+'px';return}
+ else if(a==='report'){const reason=prompt('신고 사유 (150자 이내)');if(reason){await apiCall(a,{id,i:idx,reason,ref:chapters[idx].ref});say('신고를 접수했습니다.')}return}
+ else if(['sub','like'].includes(a)){await apiCall('vote',{id,key:a,on:!data.cards.find(b=>b.id===id)[a]});await refresh();await detail();return}
+ else if(a==='edit')await desk(+v)
+ else if(['submit','draft'].includes(a)){
+ if(a==='draft'){await persist(false);return}
+ await persist(true);say('승인을 요청했습니다.');await desk()
+ }else if(a==='tab'){tab=v;await manage()}
+ else if(['approve','return','pick','hidden','deleted','resolve','register','rename','revoke','settings','retry'].includes(a)){
+ let command=a,p={id:v}
+ if(a==='settings'){
+ const f=new FormData($('#settings'))
+ p={...Object.fromEntries(f),version:management.settings.version,pause:f.has('pause'),days:f.getAll('day').map(Number),terms:[...document.querySelectorAll('.cycle')].map(x=>({start:x.querySelector('input').value,end:x.querySelectorAll('input')[1].value})).filter(x=>x.start||x.end)}
+ for(const k of ['limit','length','rate','sub','like','idle'])p[k]=+p[k]
+ }else if(['register','rename','revoke'].includes(a)){
+ command='member'
+ const m=a==='register'?Object.fromEntries(new FormData($('#add'))):management.members.find(x=>x.id===v)
+ if(a==='revoke'&&!confirm('작가 권한을 해제하고 미승인 원고를 보류할까요?'))return
+ const pen=a==='rename'?prompt('새 필명 (다음 원고에 적용)',m.pen):m.pen
+ if(a==='rename'&&!pen)return
+ p={email:m.email,pen,rev:management.members.find(x=>x.email===m.email.toLowerCase().trim())?.rev||0,on:a!=='revoke'}
+ }else if(a!=='resolve'&&a!=='retry'){
+ const b=management.books.find(x=>x.id===v);p.rev=b.rev;p.on=!b[a]
+ if(a==='approve')p.checked=el.closest('section').querySelector('input').checked
+ if(a==='return'&&!(p.feedback=prompt('수정 요청 내용')))return
+ if(a==='deleted'&&!confirm(p.on?'목록에서 삭제할까요?':'숨김 상태로 복원할까요?'))return
+ }
+ const result=await apiCall(command,p);say(a==='retry'&&result.skip?'평가 대상 운영 기간이 아닙니다.':'처리했습니다.');await refresh();await manage()
+ }else await page(a)
+ scrollTo(0,0)
+}
+async function busy(fn){
+ if(working)return
+ working=true;document.body.classList.add('busy')
+ try{await fn()}catch(e){
+ if(!data)root.innerHTML='<section>불러오지 못했습니다. '+btn('home','다시 열기')+'</section>'
+ say(e.message)
+ }finally{working=false;document.body.classList.remove('busy')}
+}
+document.onclick=e=>{const el=e.target.closest('[data-a]');if(el)busy(()=>act(el))}
+document.oninput=e=>{if(e.target.closest('#work'))changed()}
+document.onchange=e=>{if(e.target.id==='jump')busy(()=>act({dataset:{a:'ep',v:e.target.value}}))}
+$('#search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)busy(()=>act({dataset:{a:'search'}}))}
+document.onsubmit=e=>e.preventDefault()
+window.onbeforeunload=e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}}
+busy(boot)
+</script></body></html>
