@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>나도 완산중 웹소설 작가</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>완산중 웹소설</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#182d27;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:white;border-bottom:1px solid #dde6e1}main,header>div,footer{width:min(1080px,92%);margin:auto}button,select,input,textarea,a{font:inherit;color:inherit}button,a,select{background:white;border:1px solid #d5e1dc;padding:8px 15px;border-radius:10px;cursor:pointer;text-decoration:none;font-size:14px;font-weight:650}button:hover,a:hover{border-color:#008457;color:#00744c}.on,button.on:hover{background:#006848;color:white;border-color:transparent}.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.between{justify-content:space-between}.head{padding:18px 0}.logo{border:none;font-size:19px;font-weight:900;letter-spacing:-1px;padding:0}.logo b{background:#007550;color:white;padding:5px 9px;border-radius:9px;margin-right:8px}nav{display:flex;overflow:auto;gap:22px}nav button{white-space:nowrap;padding:10px 0;border:0;border-bottom:3px solid transparent;border-radius:0;color:#596c64}nav .here{color:#00704a;border-color:#00ae75}
 main{padding:24px 0}h1,h2,h3,p{margin:0 0 12px}h2{font-size:21px;letter-spacing:-.8px;margin-top:28px}small,footer{color:#62766d;font-size:13px}footer{padding:20px 0 45px}section,.panel{border-radius:18px;background:white;border:1px solid #e0e8e2;padding:22px;margin-bottom:16px}
@@ -60,7 +60,7 @@ nav{gap:20px}nav button{font-size:14px;padding:7px 0 9px}
 }
 </style></head><body>
 <div id="demo">3.1 시안 · 가상 자료만 사용 · 새로고침 시 초기화　<select id="role" aria-label="시연 계정"><option value="guest">방문자</option><option value="reader">독자</option><option value="writer">작가</option><option value="admin">사서교사</option></select></div>
-<header><div><div class="row between head"><button class="logo" data-a="home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg>나도 완산중 웹소설 작가</button><input id="search" type="search" placeholder="작품·필명 검색" aria-label="작품명 또는 필명 검색"><div id="auth"></div></div><nav></nav></div></header>
+<header><div><div class="row between head"><button class="logo" data-a="home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg>완산중 웹소설</button><input id="search" type="search" placeholder="작품·필명 검색" aria-label="작품명 또는 필명 검색"><div id="auth"></div></div><nav></nav></div></header>
 <main>작품을 불러오고 있어요…</main><footer>완산중학교 도서관 · 링크를 가진 외부인도 작품을 읽을 수 있습니다.</footer>
 <div id="toast" role="status"></div><script>
 // KST business rules. Store implements get, put, all and faults.
@@ -412,8 +412,8 @@ async function refresh(){
  if(data.role==='admin')tabs.manage='관리자'
  $('nav').innerHTML=Object.entries(tabs).map(([k,t])=>btn(k,t,'',view===k?'here':'')).join('')
  $('#auth').innerHTML=$('#demo')?'':data.role==='guest'?btn('login','Google 로그인'):btn('logout','로그아웃')
- $('.logo').innerHTML='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg>나도 <em>'+esc(data.name)+' 웹소설</em> 작가'
- document.title='나도 '+data.name+' 웹소설 작가'
+ $('.logo').innerHTML='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg><em>완산중 웹소설</em>'
+ document.title='완산중 웹소설'
  $('footer').innerHTML=esc(data.name)+'학교 도서관 · 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')
 }
 function banner(){
