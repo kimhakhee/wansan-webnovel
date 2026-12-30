@@ -215,7 +215,7 @@ async function refresh(){
  $('#auth').innerHTML=$('#demo')?'':data.role==='guest'?btn('login','Google 로그인'):btn('logout','로그아웃')
  $('.logo').innerHTML='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg><em>완산중 웹소설</em>'
  document.title='완산중 웹소설'
- $('footer').innerHTML='웹소설 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')+'　<a href="install.html" style="color:#51346d;font-weight:700">앱 설치</a>'
+ $('footer').innerHTML='웹소설 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')
 }
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
