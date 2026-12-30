@@ -45,7 +45,7 @@ if(android)document.querySelector('#ios-guide').hidden=true;
 function installed(){button.disabled=true;button.textContent='설치 완료';status.textContent='스마트폰 홈 화면의 웹소설 작가 아이콘을 눌러 주세요.';guide.hidden=true;}
 function ready(){if(deferredInstall)status.textContent='아래 안내 대신 버튼을 눌러 설치할 수 있어요.';}
 document.addEventListener('installready',ready);ready();
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installed();
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)location.replace('./');
 window.addEventListener('appinstalled',()=>{deferredInstall=null;installed();});
 button.addEventListener('click',async()=>{
 if(!deferredInstall){status.textContent='이 브라우저에서는 자동 설치 창을 열 수 없어요. 아래 설치 안내를 따라 주세요.';guide.hidden=false;guide.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
