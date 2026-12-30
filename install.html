@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#51346D">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/novel-192.png">
+<link rel="apple-touch-icon" href="./icons/novel-180.png">
+<title>나도 완산중 웹소설 작가 · 앱 설치</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#172923;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}main{max-width:460px;margin:auto;padding:clamp(28px,7vh,70px) 22px 32px}header{text-align:center;margin-bottom:28px}header img{height:92px;width:92px;border-radius:22px;box-shadow:0 7px 24px #173e2424}header small{display:block;margin-top:20px;color:#087650;font-weight:700;letter-spacing:.03em}h1{font-size:27px;line-height:1.35;margin:8px 0 10px;word-break:keep-all}header p{font-size:15px;color:#53665f;margin:0}.card{padding:23px;background:white;border:1px solid #dfe8e2;border-radius:18px;box-shadow:0 5px 24px #1c45270b}.btn{display:block;width:100%;border:0;border-radius:12px;background:#087b52;color:white;padding:15px;font-size:17px;font-weight:800;cursor:pointer;min-height:52px}.btn:focus-visible{outline:3px solid #6ead98;outline-offset:3px}.btn:disabled{cursor:default;opacity:.7}.hint{color:#49635a;font-size:14px;line-height:1.7;margin:12px 0 0}.guide{margin-top:20px;padding-top:18px;border-top:1px solid #e5ece9}h2{font-size:16px;margin:0 0 8px}.steps{margin:0;padding-left:20px;color:#314b40}.steps li{padding:2px 0}.note{margin-top:14px;color:#6b7973;font-size:13px}footer{text-align:center;font-size:12px;color:#6f7e77;margin-top:24px}[hidden]{display:none!important}
+</style>
+<script>
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.dispatchEvent(new Event('installready'));});
+</script>
+</head>
+<body>
+<main>
+<header>
+<img src="./icons/novel-192.png" alt="웹소설 작가 앱 아이콘">
+<small>완산중학교 도서관</small>
+<h1>나도 완산중<br>웹소설 작가</h1>
+<p>스마트폰 홈 화면에 앱을 설치하고<br>언제든지 편하게 작품을 읽어 보세요.</p>
+</header>
+<section class="card" aria-label="앱 설치">
+<button id="install" class="btn" type="button">앱 설치하기</button>
+<p class="hint" id="status" role="status" aria-live="polite">설치 창이 열리면 설치를 확인해 주세요.</p>
+<section class="guide" id="guide">
+<h2>설치 창이 나오지 않나요?</h2>
+<div id="android-guide"><h2>안드로이드</h2><ol class="steps"><li>Chrome 또는 삼성 인터넷에서 이 페이지를 열어요.</li><li>브라우저 메뉴(⋮)를 눌러요.</li><li><strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong>를 선택해요.</li></ol></div>
+<div id="ios-guide" style="margin-top:16px"><h2>아이폰</h2><ol class="steps"><li>Safari에서 이 페이지를 열어요.</li><li>공유 버튼을 눌러요.</li><li><strong>홈 화면에 추가</strong> → 추가를 선택해요.</li></ol></div>
+<p class="note">QR 스캔 앱 안에서 열렸다면 브라우저에서 다시 열어 주세요. 메뉴 이름은 기기에 따라 조금 달라질 수 있어요.</p>
+</section>
+</section>
+<footer>설치 후 홈 화면의 웹소설 작가 아이콘을 눌러 접속하세요.<br>작품 열람에는 인터넷 연결이 필요해요.</footer>
+</main>
+<script>
+const button=document.querySelector('#install'),status=document.querySelector('#status'),guide=document.querySelector('#guide');
+const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+if(ios)document.querySelector('#android-guide').hidden=true;
+if(android)document.querySelector('#ios-guide').hidden=true;
+function installed(){button.disabled=true;button.textContent='설치 완료';status.textContent='스마트폰 홈 화면의 웹소설 작가 아이콘을 눌러 주세요.';guide.hidden=true;}
+function ready(){if(deferredInstall)status.textContent='아래 안내 대신 버튼을 눌러 설치할 수 있어요.';}
+document.addEventListener('installready',ready);ready();
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installed();
+window.addEventListener('appinstalled',()=>{deferredInstall=null;installed();});
+button.addEventListener('click',async()=>{
+if(!deferredInstall){status.textContent='이 브라우저에서는 자동 설치 창을 열 수 없어요. 아래 설치 안내를 따라 주세요.';guide.hidden=false;guide.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+const prompt=deferredInstall;deferredInstall=null;
+try{button.disabled=true;await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){status.textContent='설치가 요청됐어요. 완료되면 홈 화면에서 웹소설 작가를 열어 주세요.';button.textContent='설치 요청 완료';}else{button.disabled=false;status.textContent='설치가 취소됐어요. 브라우저 메뉴에서도 설치할 수 있어요.';}}
+catch{button.disabled=false;status.textContent='설치 안내를 따라 브라우저 메뉴에서 설치해 주세요.';}
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./app-sw.js').catch(()=>{});
+</script>
+</body>
+</html>
