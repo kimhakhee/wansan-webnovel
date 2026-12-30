@@ -92,7 +92,7 @@ body:has(#question[open]) #progress{display:none}
 .privacy li+li{margin-top:8px}
 .privacy li::marker{color:#008760}
 .privacy button{margin-top:18px}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/novel-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/novel-180.png"><meta name="theme-color" content="#51346D"><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./app-sw.js").catch(()=>{});}</script></head><body>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/novel-192.png?v=ws2"><link rel="apple-touch-icon" sizes="180x180" href="icons/novel-180.png?v=ws2"><meta name="apple-mobile-web-app-title" content="완산중 웹소설"><meta name="theme-color" content="#51346D"><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./app-sw.js").catch(()=>{});}</script></head><body>
 
 <header><div><div class="row between head"><button class="logo" data-a="home"><b>W</b>완산중 웹소설</button><div class="searchBox"><input id="search" type="search" placeholder="작품명 또는 필명 검색" aria-label="작품명 또는 필명 검색"><button type="button" id="findBtn" data-a="search" aria-label="검색"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></div><div id="auth"></div></div><nav></nav></div></header>
 <main>작품을 불러오고 있어요…</main><footer>웹소설 작품은 인터넷에 공개됩니다.</footer>
@@ -215,7 +215,7 @@ async function refresh(){
  $('#auth').innerHTML=$('#demo')?'':data.role==='guest'?btn('login','Google 로그인'):btn('logout','로그아웃')
  $('.logo').innerHTML='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg><em>완산중 웹소설</em>'
  document.title='완산중 웹소설'
- $('footer').innerHTML='웹소설 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')
+ $('footer').innerHTML='웹소설 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')+'　<a href="install.html" style="color:#51346d;font-weight:700">앱 설치</a>'
 }
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
