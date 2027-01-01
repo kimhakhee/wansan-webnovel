@@ -92,7 +92,7 @@ body:has(#question[open]) #progress{display:none}
 .privacy li+li{margin-top:8px}
 .privacy li::marker{color:#008760}
 .privacy button{margin-top:18px}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/novel-192.png?v=ws2"><link rel="apple-touch-icon" sizes="180x180" href="icons/novel-180.png?v=ws2"><meta name="apple-mobile-web-app-title" content="완산중 웹소설"><meta name="theme-color" content="#51346D"><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./app-sw.js").catch(()=>{});}</script></head><body>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/novel-192.png?v=ws2"><link rel="apple-touch-icon" sizes="180x180" href="icons/novel-180.png?v=ws2"><meta name="apple-mobile-web-app-title" content="완산중 웹소설"><meta name="theme-color" content="#007550"><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./app-sw.js").catch(()=>{});}</script></head><body>
 
 <header><div><div class="row between head"><button class="logo" data-a="home"><b>W</b>완산중 웹소설</button><div class="searchBox"><input id="search" type="search" placeholder="작품명 또는 필명 검색" aria-label="작품명 또는 필명 검색"><button type="button" id="findBtn" data-a="search" aria-label="검색"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></div><div id="auth"></div></div><nav></nav></div></header>
 <main>작품을 불러오고 있어요…</main><footer>웹소설 작품은 인터넷에 공개됩니다.</footer>
@@ -166,7 +166,7 @@ async function guestHome(){
  management=null;chapters=[];data=null;id=null;tab='pending'
  history.replaceState({},'',location.pathname)
  root.textContent='작품을 불러오고 있어요…'
- $('nav').innerHTML='';$('#auth').innerHTML=btn('login','Google 로그인')
+ $('nav').innerHTML='';$('#auth').innerHTML=(cfg.clientId && cfg.redirect && cfg.policy ? btn('login','Google 로그인') : '<small>로그인 준비 중</small>')
  await navigate('')
 }
 let processing=false
@@ -212,7 +212,7 @@ async function refresh(){
  if(data.role==='writer')tabs.desk='작가의 방'
  if(data.role==='admin')tabs.manage='관리자'
  $('nav').innerHTML=Object.entries(tabs).map(([k,t])=>btn(k,t,'',view===k?'here':'')).join('')
- $('#auth').innerHTML=$('#demo')?'':data.role==='guest'?btn('login','Google 로그인'):btn('logout','로그아웃')
+ $('#auth').innerHTML=$('#demo')?'':data.role==='guest'?(cfg.clientId && cfg.redirect && cfg.policy ? btn('login','Google 로그인') : '<small>로그인 준비 중</small>'):btn('logout','로그아웃')
  $('.logo').innerHTML='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#00af63" rx="8"/><path fill="#fff" d="M4 8l8 3 4 12-8-3zm24 0-8 3-4 12 8-3z"/><path fill="#bcff86" d="M13 6h6l-3 12z"/></svg><em>완산중 웹소설</em>'
  document.title='완산중 웹소설'
  $('footer').innerHTML='웹소설 작품은 인터넷에 공개됩니다.　'+btn('privacy','개인정보·이용 안내')
@@ -220,7 +220,7 @@ async function refresh(){
 function banner(){
  const items=data.cards.filter(x=>x.pick),list=items.length?items:data.cards.slice(0,4)
  const hero=$('#hero');if(!hero)return
- if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>'+esc(data.name)+'학교 도서관</small><h1>첫 이야기를 기다려요.</h1><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
+ if(!list.length){hero.classList.add("empty");hero.innerHTML='<div><small>완산중학교 도서관</small><h1>첫 이야기를 기다려요.</h1><a style="background:#fff;color:#075440" href="demo.html">예시 작품 둘러보기 →</a></div>';return}
  heroIndex=(heroIndex+list.length)%list.length
  const b=list[heroIndex]
  hero.innerHTML=`<div><small>${items.length?'사서 PICK':'새로 나온 이야기'}　 ${heroIndex+1} / ${list.length}</small><h1>${esc(b.name)}</h1>${esc(b.pen)} · ${b.count}화 ${b.done?'완결':'연재 중'}<p>${esc(String(b.intro||'').slice(0,84))}</p>${btn('open','작품 읽기 →',b.id)}${list.length>1?btn('slide','‹',-1,'ar')+btn('slide','›',1,'ar'):''}</div><img class="backdrop" src="${esc(b.cover)}" alt=""><img class="feature" src="${esc(b.cover)}" alt="">`
@@ -386,7 +386,7 @@ async function act(el){
   const revoke=apiCall('logout').then(()=>true,()=>false)
   sid='';storage.removeItem('ws2sid');storage.removeItem('ws2auth')
   management=null;chapters=[];id=null;data=null;tab='pending';saving=null
-  root.textContent='이 기기에서 로그아웃했습니다.';$('nav').innerHTML='';$('#auth').innerHTML=btn('login','Google 로그인');$('#search').value=''
+  root.textContent='이 기기에서 로그아웃했습니다.';$('nav').innerHTML='';$('#auth').innerHTML=(cfg.clientId && cfg.redirect && cfg.policy ? btn('login','Google 로그인') : '<small>로그인 준비 중</small>');$('#search').value=''
   const revoked=await revoke
   if(!revoked)say('이 기기에서는 로그아웃했지만 서버 세션 종료는 확인하지 못했습니다.')
   history.replaceState({},'',location.pathname);await page('home');remember();return
@@ -525,5 +525,6 @@ function countBody(){
  const t=f.elements.body
  $('#counter').textContent=t.value.length.toLocaleString('ko-KR')+' / '+t.maxLength.toLocaleString('ko-KR')+'자'
 }
-busy(boot)
+if(cfg.endpoint) busy(boot)
+else location.replace('./demo.html'+location.hash)
 </script></body></html>
